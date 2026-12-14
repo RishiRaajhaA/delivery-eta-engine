@@ -1,0 +1,87 @@
+{
+  "model_version": "v1.0.0",
+  "selected_model": "catboost_tuned",
+  "seed": 42,
+  "feature_source": "python_leakage_free_reference",
+  "train_rows": 350000,
+  "val_rows": 75000,
+  "cold_start_stats": {
+    "global_delivery_median": 36.4,
+    "global_prep_median": 16.1,
+    "zone_prep_medians": {
+      "SemiUrban": 15.8,
+      "Suburban": 16.5,
+      "Urban": 15.9
+    },
+    "rider_rating_median": 4.64
+  },
+  "catboost_tuning_trials": [
+    {
+      "trial": 1,
+      "params": {
+        "depth": 6,
+        "learning_rate": 0.08,
+        "l2_leaf_reg": 3.0,
+        "iterations": 900
+      },
+      "best_iteration": 328,
+      "val_mae": 3.0164
+    },
+    {
+      "trial": 2,
+      "params": {
+        "depth": 8,
+        "learning_rate": 0.06,
+        "l2_leaf_reg": 5.0,
+        "iterations": 1100
+      },
+      "best_iteration": 360,
+      "val_mae": 3.0012
+    },
+    {
+      "trial": 3,
+      "params": {
+        "depth": 7,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 8.0,
+        "iterations": 1200
+      },
+      "best_iteration": 463,
+      "val_mae": 3.0048
+    }
+  ],
+  "validation_comparison": {
+    "median_baseline": {
+      "mae": 14.3375,
+      "rmse": 23.8036,
+      "p90_abs_error": 28.32
+    },
+    "linear_regression": {
+      "mae": 7.0576,
+      "rmse": 12.2735,
+      "p90_abs_error": 14.1391
+    },
+    "catboost_tuned": {
+      "mae": 3.0012,
+      "rmse": 4.0727,
+      "p90_abs_error": 6.0331
+    }
+  },
+  "festival_shift_comparison": {
+    "median_baseline": {
+      "mae": 25.2698,
+      "rmse": 38.85,
+      "p90_abs_error": 54.621
+    },
+    "linear_regression": {
+      "mae": 8.1455,
+      "rmse": 17.5809,
+      "p90_abs_error": 15.9859
+    },
+    "catboost_tuned": {
+      "mae": 4.4265,
+      "rmse": 6.5962,
+      "p90_abs_error": 8.9489
+    }
+  }
+}

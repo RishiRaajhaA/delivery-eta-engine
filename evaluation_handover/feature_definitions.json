@@ -1,0 +1,43 @@
+{
+  "model_version": "v1.0.0",
+  "numeric_features": [
+    "distance_km",
+    "prep_time_min",
+    "rider_rating",
+    "active_orders",
+    "order_hour",
+    "day_of_week",
+    "is_weekend",
+    "is_peak_hour",
+    "is_festival",
+    "rider_avg_last_20",
+    "rider_completed_order_count",
+    "zone_avg_prep_last_hour"
+  ],
+  "categorical_features": [
+    "weather",
+    "traffic_level",
+    "vehicle_type",
+    "city_zone",
+    "distance_band"
+  ],
+  "all_model_features": [
+    "distance_km",
+    "prep_time_min",
+    "rider_rating",
+    "active_orders",
+    "order_hour",
+    "day_of_week",
+    "is_weekend",
+    "is_peak_hour",
+    "is_festival",
+    "rider_avg_last_20",
+    "rider_completed_order_count",
+    "zone_avg_prep_last_hour",
+    "weather",
+    "traffic_level",
+    "vehicle_type",
+    "city_zone",
+    "distance_band"
+  ]
+}
