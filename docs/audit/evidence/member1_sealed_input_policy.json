@@ -1,0 +1,12 @@
+{
+  "scope": "Two synthetic unlabeled request fixtures, never actual sealed labels or model predictions",
+  "source_commit": "b52ec95908073331b9faacccd0fc46c5aa7453fa",
+  "member1_zone_average": 10.0,
+  "backend_features": {
+    "rider_avg_last_20": null,
+    "rider_completed_order_count": 0,
+    "zone_avg_prep_last_hour": 10.0
+  },
+  "status": "PASS",
+  "correction": "Removed AI-added blanket sealed-input exclusion; restored approved earlier-known-prep semantics while sealed outcomes remain prohibited"
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="1.444" timestamp="2026-12-14T22:41:19.135577+05:30" hostname="DevStar"><testcase classname="module_2_backend.tests.test_audit_adversarial" name="test_health_detects_incompatible_database_schema" time="0.168"><failure message="AssertionError: assert 200 == 503&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code&#10; +    where &lt;Response [200 OK]&gt; = get('/health')&#10; +      where get = &lt;starlette.testclient.TestClient object at 0x0000021E188C6AD0&gt;.get">module_2_backend\tests\test_audit_adversarial.py:159: in test_health_detects_incompatible_database_schema
+    assert client.get('/health').status_code == 503
+E   AssertionError: assert 200 == 503
+E    +  where 200 = &lt;Response [200 OK]&gt;.status_code
+E    +    where &lt;Response [200 OK]&gt; = get('/health')
+E    +      where get = &lt;starlette.testclient.TestClient object at 0x0000021E188C6AD0&gt;.get</failure></testcase><testcase classname="module_2_backend.tests.test_audit_adversarial" name="test_malformed_quoted_csv_has_clear_line_error" time="0.167"><failure message="_csv.Error: unexpected end of data">module_2_backend\tests\test_audit_adversarial.py:166: in test_malformed_quoted_csv_has_clear_line_error
+    load_data(source, manifest)
+module_2_backend\database\load_data.py:58: in load_data
+    for line, row in enumerate(reader, 2):
+..\..\..\AppData\Local\Programs\Python\Python310\lib\csv.py:111: in __next__
+    row = next(self.reader)
+E   _csv.Error: unexpected end of data</failure></testcase></testsuite></testsuites>

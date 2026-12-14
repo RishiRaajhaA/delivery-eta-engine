@@ -1,0 +1,269 @@
+ Container valuehealth-module2-postgres-1 Running
+ Container valuehealth-module2-postgres-1 Waiting
+ Container valuehealth-module2-postgres-1 Healthy
+ Container valuehealth-module2-compatibility-run-d9c80879dff0 Creating
+ Container valuehealth-module2-compatibility-run-d9c80879dff0 Created
+Collecting annotated-types==0.8.0 (from -r module_2_backend/requirements-lock.txt (line 1))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting anyio==4.16.0 (from -r module_2_backend/requirements-lock.txt (line 2))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting certifi==2026.11.20 (from -r module_2_backend/requirements-lock.txt (line 3))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting click==8.5.1 (from -r module_2_backend/requirements-lock.txt (line 4))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting colorama==0.4.6 (from -r module_2_backend/requirements-lock.txt (line 5))
+  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting exceptiongroup==1.3.2 (from -r module_2_backend/requirements-lock.txt (line 6))
+  Downloading exceptiongroup-1.3.2-py3-none-any.whl.metadata (7.1 kB)
+Collecting fastapi==0.115.12 (from -r module_2_backend/requirements-lock.txt (line 7))
+  Downloading fastapi-0.115.12-py3-none-any.whl.metadata (27 kB)
+Collecting h11==0.16.0 (from -r module_2_backend/requirements-lock.txt (line 8))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting httpcore==1.0.9 (from -r module_2_backend/requirements-lock.txt (line 9))
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting httpx==0.28.1 (from -r module_2_backend/requirements-lock.txt (line 10))
+  Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting idna==3.22 (from -r module_2_backend/requirements-lock.txt (line 11))
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting iniconfig==2.3.1 (from -r module_2_backend/requirements-lock.txt (line 12))
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting numpy==2.2.5 (from -r module_2_backend/requirements-lock.txt (line 13))
+  Downloading numpy-2.2.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.0/62.0 kB 712.6 kB/s eta 0:00:00
+Collecting packaging==26.4 (from -r module_2_backend/requirements-lock.txt (line 14))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pandas==2.2.3 (from -r module_2_backend/requirements-lock.txt (line 15))
+  Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.9/89.9 kB 340.2 kB/s eta 0:00:00
+Collecting pluggy==1.7.0 (from -r module_2_backend/requirements-lock.txt (line 16))
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting psycopg==3.2.9 (from -r module_2_backend/requirements-lock.txt (line 17))
+  Downloading psycopg-3.2.9-py3-none-any.whl.metadata (4.5 kB)
+Collecting psycopg-binary==3.2.9 (from -r module_2_backend/requirements-lock.txt (line 18))
+  Downloading psycopg_binary-3.2.9-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.9 kB)
+Collecting pydantic==2.11.4 (from -r module_2_backend/requirements-lock.txt (line 19))
+  Downloading pydantic-2.11.4-py3-none-any.whl.metadata (66 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 66.6/66.6 kB 985.1 kB/s eta 0:00:00
+Collecting pydantic_core==2.33.2 (from -r module_2_backend/requirements-lock.txt (line 20))
+  Downloading pydantic_core-2.33.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+Collecting pytest==8.3.5 (from -r module_2_backend/requirements-lock.txt (line 21))
+  Downloading pytest-8.3.5-py3-none-any.whl.metadata (7.6 kB)
+Collecting python-dateutil==3.0.0 (from -r module_2_backend/requirements-lock.txt (line 22))
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting python-dotenv==1.1.0 (from -r module_2_backend/requirements-lock.txt (line 23))
+  Downloading python_dotenv-1.1.0-py3-none-any.whl.metadata (24 kB)
+Collecting pytz==2026.6 (from -r module_2_backend/requirements-lock.txt (line 24))
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting six==1.17.0 (from -r module_2_backend/requirements-lock.txt (line 25))
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting starlette==0.46.2 (from -r module_2_backend/requirements-lock.txt (line 26))
+  Downloading starlette-0.46.2-py3-none-any.whl.metadata (6.2 kB)
+Collecting tomli==2.5.0 (from -r module_2_backend/requirements-lock.txt (line 27))
+  Downloading tomli-2.5.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+Collecting typing-inspection==0.4.5 (from -r module_2_backend/requirements-lock.txt (line 28))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting typing_extensions==4.16.0 (from -r module_2_backend/requirements-lock.txt (line 29))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting tzdata==2026.6 (from -r module_2_backend/requirements-lock.txt (line 30))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting uvicorn==0.34.2 (from -r module_2_backend/requirements-lock.txt (line 31))
+  Downloading uvicorn-0.34.2-py3-none-any.whl.metadata (6.5 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 746.0 kB/s eta 0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 1.0 MB/s eta 0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 1.2 MB/s eta 0:00:00
+Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Downloading exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+Downloading fastapi-0.115.12-py3-none-any.whl (95 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 95.2/95.2 kB 1.1 MB/s eta 0:00:00
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 1.2 MB/s eta 0:00:00
+Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 1.2 MB/s eta 0:00:00
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 2.0 MB/s eta 0:00:00
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading numpy-2.2.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.4/16.4 MB 988.4 kB/s eta 0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 1.0 MB/s eta 0:00:00
+Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 1.0 MB/s eta 0:00:00
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading psycopg-3.2.9-py3-none-any.whl (202 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 202.7/202.7 kB 505.2 kB/s eta 0:00:00
+Downloading psycopg_binary-3.2.9-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 860.8 kB/s eta 0:00:00
+Downloading pydantic-2.11.4-py3-none-any.whl (443 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 443.9/443.9 kB 1.1 MB/s eta 0:00:00
+Downloading pydantic_core-2.33.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 1.1 MB/s eta 0:00:00
+Downloading pytest-8.3.5-py3-none-any.whl (343 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.6/343.6 kB 966.8 kB/s eta 0:00:00
+Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 1.1 MB/s eta 0:00:00
+Downloading python_dotenv-1.1.0-py3-none-any.whl (20 kB)
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 kB 744.2 kB/s eta 0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading starlette-0.46.2-py3-none-any.whl (72 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.0/72.0 kB 1.1 MB/s eta 0:00:00
+Downloading tomli-2.5.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (276 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 276.4/276.4 kB 687.3 kB/s eta 0:00:00
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 968.8 kB/s eta 0:00:00
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 806.6 kB/s eta 0:00:00
+Downloading uvicorn-0.34.2-py3-none-any.whl (62 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.5/62.5 kB 1.1 MB/s eta 0:00:00
+Installing collected packages: pytz, tzdata, typing_extensions, tomli, six, python-dotenv, psycopg-binary, pluggy, packaging, numpy, iniconfig, idna, h11, colorama, click, certifi, annotated-types, uvicorn, typing-inspection, python-dateutil, pytest, pydantic_core, psycopg, httpcore, exceptiongroup, anyio, starlette, pydantic, pandas, httpx, fastapi
+Successfully installed annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 colorama-0.4.6 exceptiongroup-1.3.2 fastapi-0.115.12 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.22 iniconfig-2.3.1 numpy-2.2.5 packaging-26.4 pandas-2.2.3 pluggy-1.7.0 psycopg-3.2.9 psycopg-binary-3.2.9 pydantic-2.11.4 pydantic_core-2.33.2 pytest-8.3.5 python-dateutil-3.0.0 python-dotenv-1.1.0 pytz-2026.6 six-1.17.0 starlette-0.46.2 tomli-2.5.0 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 uvicorn-0.34.2
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+{
+  "tested_interpreter": "3.11.11",
+  "syntax_target": "3.10",
+  "final_integration_target": "3.11",
+  "source_files_checked": 22,
+  "packages": {
+    "annotated-types": {
+      "version": "0.8.0",
+      "requires_python": ">=3.10"
+    },
+    "anyio": {
+      "version": "4.16.0",
+      "requires_python": ">=3.10"
+    },
+    "certifi": {
+      "version": "2026.11.20",
+      "requires_python": ">=3.7"
+    },
+    "click": {
+      "version": "8.5.1",
+      "requires_python": ">=3.10"
+    },
+    "colorama": {
+      "version": "0.4.6",
+      "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,!=3.6.*,>=2.7"
+    },
+    "exceptiongroup": {
+      "version": "1.3.2",
+      "requires_python": ">=3.7"
+    },
+    "fastapi": {
+      "version": "0.115.12",
+      "requires_python": ">=3.8"
+    },
+    "h11": {
+      "version": "0.16.0",
+      "requires_python": ">=3.8"
+    },
+    "httpcore": {
+      "version": "1.0.9",
+      "requires_python": ">=3.8"
+    },
+    "httpx": {
+      "version": "0.28.1",
+      "requires_python": ">=3.8"
+    },
+    "idna": {
+      "version": "3.22",
+      "requires_python": ">=3.10"
+    },
+    "iniconfig": {
+      "version": "2.3.1",
+      "requires_python": ">=3.10"
+    },
+    "numpy": {
+      "version": "2.2.5",
+      "requires_python": ">=3.10"
+    },
+    "packaging": {
+      "version": "26.4",
+      "requires_python": ">=3.10"
+    },
+    "pandas": {
+      "version": "2.2.3",
+      "requires_python": ">=3.9"
+    },
+    "pluggy": {
+      "version": "1.7.0",
+      "requires_python": ">=3.10"
+    },
+    "psycopg": {
+      "version": "3.2.9",
+      "requires_python": ">=3.8"
+    },
+    "psycopg-binary": {
+      "version": "3.2.9",
+      "requires_python": ">=3.8"
+    },
+    "pydantic": {
+      "version": "2.11.4",
+      "requires_python": ">=3.9"
+    },
+    "pydantic_core": {
+      "version": "2.33.2",
+      "requires_python": ">=3.9"
+    },
+    "pytest": {
+      "version": "8.3.5",
+      "requires_python": ">=3.8"
+    },
+    "python-dateutil": {
+      "version": "3.0.0",
+      "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7"
+    },
+    "python-dotenv": {
+      "version": "1.1.0",
+      "requires_python": ">=3.9"
+    },
+    "pytz": {
+      "version": "2026.6",
+      "requires_python": ""
+    },
+    "six": {
+      "version": "1.17.0",
+      "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*"
+    },
+    "starlette": {
+      "version": "0.46.2",
+      "requires_python": ">=3.9"
+    },
+    "tomli": {
+      "version": "2.5.0",
+      "requires_python": ">=3.8"
+    },
+    "typing-inspection": {
+      "version": "0.4.5",
+      "requires_python": ">=3.10"
+    },
+    "typing_extensions": {
+      "version": "4.16.0",
+      "requires_python": ">=3.9"
+    },
+    "tzdata": {
+      "version": "2026.6",
+      "requires_python": ">=2"
+    },
+    "uvicorn": {
+      "version": "0.34.2",
+      "requires_python": ">=3.9"
+    }
+  },
+  "scope": "syntax and installed package metadata; not model artifact verification"
+}
+No broken requirements found.
+........................................................................ [ 94%]
+....                                                                     [100%]
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/starlette/testclient.py:37
+  /usr/local/lib/python3.11/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+76 passed, 1 warning in 6.81s

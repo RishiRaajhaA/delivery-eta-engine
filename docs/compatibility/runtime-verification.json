@@ -1,0 +1,38 @@
+{
+  "verification_date": "2026-12-15",
+  "final_integration_target": "3.11",
+  "host_python_changed": false,
+  "backend_lock": "module_2_backend/requirements-lock.txt",
+  "python_source_files_checked": 22,
+  "syntax_grammar": "3.10",
+  "locked_distributions_checked": 31,
+  "runs": [
+    {
+      "python": "3.10.11",
+      "platform": "Windows x86_64, existing .venv",
+      "tests_passed": 76,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "pytest_seconds": 26.85,
+      "pip_check": "passed",
+      "syntax_and_version_metadata": "passed",
+      "command": ".\\.venv\\Scripts\\python -m pytest module_2_backend/tests -q"
+    },
+    {
+      "python": "3.11.11",
+      "platform": "Linux x86_64, Docker python:3.11.11-slim-bookworm",
+      "tests_passed": 76,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "pytest_seconds": 6.81,
+      "pip_check": "passed",
+      "syntax_and_version_metadata": "passed",
+      "command": "docker compose --profile compatibility run --rm compatibility"
+    }
+  ],
+  "warning": "Starlette TestClient references deprecated AnyIO BlockingPortal alias; one warning per suite",
+  "model_artifact_verification": "blocked; no frozen artifacts, training lock, hashes or parity cases provided",
+  "shared_ml_pin_agreement": "Published Member 1 pins inspected; differences unresolved; original proposal retained only for historical resolver reproduction",
+  "native_windows_python_311": "not tested",
+  "independent_audit": "76 backend tests per runtime; unsupported sealed-input exclusion corrected; separate provided Member 1 reference parity still FAILS on three-decimal rounding; no trained artifacts available"
+}

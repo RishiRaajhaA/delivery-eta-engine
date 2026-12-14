@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "status": "agreed; Member 1 approval relayed by user",
+  "timezone": "UTC",
+  "prediction_time": "order_timestamp",
+  "history_excludes": ["current order_id", "orders at or after prediction time", "sealed_test outcomes (unavailable); earlier known prep inputs remain eligible"],
+  "rider_avg_last_20": {
+    "eligibility": "same rider; completion_timestamp strictly before prediction; target nonnull",
+    "ordering": "order_timestamp DESC, order_id DESC",
+    "limit": 20,
+    "aggregate": "mean actual_delivery_time_min",
+    "cold_start": null
+  },
+  "rider_completed_order_count": {
+    "eligibility": "same rider; completion_timestamp strictly before prediction; target nonnull",
+    "aggregate": "count all eligible completed observations, not limited to 20",
+    "cold_start": 0
+  },
+  "zone_avg_prep_last_hour": {
+    "eligibility": "same city_zone; order_timestamp in [prediction - 1 hour, prediction); prep_time_min nonnull; completion not required because prep estimate is known at order time; earlier sealed-input estimates are eligible, never their outcomes",
+    "aggregate": "mean prep_time_min",
+    "cold_start": null
+  },
+  "missing_values": "null averages remain null; fitted preprocessing is internal to Member 1's inference package",
+  "offline_live_parity": "identical contract 1.0 eligibility and historical availability; live as-of SQL and bulk event-prefix SQL are parity-tested; offline export excludes sealed rows and labels",
+  "member1_features": ["order_hour", "day_of_week", "is_weekend", "is_peak_hour", "distance_band"],
+  "member1_preprocessing": "Member 1 derives owned features from raw inputs and applies fitted transformations internally; backend does not reproduce preprocessing"
+}

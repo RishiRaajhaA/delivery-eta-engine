@@ -1,0 +1,40 @@
+{
+  "source_commit": "b52ec95908073331b9faacccd0fc46c5aa7453fa",
+  "scope": "Regenerated using unchanged Member 1 generator and published seed; no model training/selection/evaluation",
+  "runtime": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  },
+  "sample_1000_all_raw_fields_exactly_match": true,
+  "rows": 500000,
+  "splits": {
+    "train": {
+      "rows": 350000,
+      "order_ids_sha256": "fe5b86695c1a1444f65d8f4b14d56b19e872909ac744ad3c1c3eccdbfe4aa23a",
+      "timestamps_match_published_manifest": true
+    },
+    "validation": {
+      "rows": 75000,
+      "order_ids_sha256": "d7e6f20e3d78b67e1fceb20384f2cdc2526c606982b2489ecef7c755264f562b",
+      "timestamps_match_published_manifest": true
+    },
+    "sealed_test": {
+      "rows": 75000,
+      "order_ids_sha256": "77f908fa882c1dbf39024e0ebd09ba6aff1ba4bc8fcc27a0619dafc740a82836",
+      "timestamps_match_published_manifest": true
+    }
+  },
+  "reference_rows": 425000,
+  "reference_wall_seconds": 3.762382799999614,
+  "reference_scope": "unchanged pure function AST under generator pins; not a full sklearn/CatBoost runtime or trained-model parity check",
+  "sealed_outcomes_removed_for_backend": true,
+  "source_hashes": {
+    "data/audit/member1_orders.csv": "7c89f23c024507b3e2461bad02574940efcb1ccfcaa6e68bfd6408e82891012e",
+    "data/audit/member1_serving.csv": "3ef9777a3770b0c9db2d365cf1215f0f3319885018bd2ad232cc60e982d79545",
+    "data/audit/member1_membership.csv": "72fd4e3e526835ab16cdb2de372b7012f557991a03b58a3d386378de5a2b5439"
+  },
+  "member1_feature_source": "python_leakage_free_reference",
+  "member1_metadata_has_backend_binding_fields": false,
+  "member1_reference_rounding_decimals": 3
+}

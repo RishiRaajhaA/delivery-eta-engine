@@ -27,3 +27,9 @@ evaluation_handover/*.csv
 catboost_info/
 .DS_Store
 Thumbs.db
+
+# Module 2 local state and generated handovers
+.env.project
+.integration-venv/
+data/audit/
+data/handover/

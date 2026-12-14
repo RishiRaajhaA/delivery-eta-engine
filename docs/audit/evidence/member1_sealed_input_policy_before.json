@@ -1,0 +1,8 @@
+{
+  "scope": "Two synthetic unlabeled request fixtures; no actual sealed labels or model predictions used",
+  "source_commit": "b52ec95908073331b9faacccd0fc46c5aa7453fa",
+  "member1_second_request_zone_average": 10.0,
+  "backend_second_request_zone_average": null,
+  "status": "FAIL",
+  "reason": "Member 1 reference includes earlier sealed-input prep estimates; current approved backend contract excludes sealed rows from all history. Joint policy decision required; no unilateral change."
+}

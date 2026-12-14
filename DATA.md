@@ -57,3 +57,7 @@ The **festival-shift slice** (`25,000` orders starting `2026-01-01T00:00:00Z`, `
 - Synthetic distributions approximate urban/suburban food delivery mechanics and do not capture real road-network topology or turn-by-turn GPS routing.
 - Rider fleet and restaurant catalog sizes are fixed (`2,000` riders, `500` restaurants) without seasonal rider churn.
 - Cold-start riders/zones early in the chronological window have `NULL` historical features (`rider_avg_last_20`, `zone_avg_prep_last_hour`), imputed model-side using training-set medians.
+
+## Member 2 serving projection
+
+The backend accepts canonical CSV plus per-order CSV split membership. Sealed completion timestamps and targets are removed before ingestion. Earlier known prep estimates remain eligible; outcomes remain protected. See [integration handover](docs/integration/MEMBER1_HANDOVER.md) for provenance and commands.

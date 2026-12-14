@@ -1,0 +1,6 @@
+Initial provided-history probe: validated COPY and export in a single uncommitted private transaction.
+Configured statement timeout: 30000 ms.
+Command: python -m data.audit.check_member1_backend
+Actual exception at EXPLAIN ANALYZE of bulk export: psycopg.errors.QueryCanceled: canceling statement due to statement timeout
+The transaction rolled back; public data was unchanged.
+Next probe models the standalone load workflow: commit, VACUUM ANALYZE, then measured read-only export, retaining the 30-second limit.

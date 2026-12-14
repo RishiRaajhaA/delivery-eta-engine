@@ -1,0 +1,59 @@
+{
+  "completed_client_date": "2026-12-15",
+  "timezone": "Asia/Calcutta",
+  "requirement_status_counts": {
+    "PASS": 40,
+    "FAIL": 7,
+    "BLOCKED": 9
+  },
+  "mandatory_failures": 3,
+  "optional_stretch_failures": 4,
+  "backend_tests": {
+    "windows_3_10_11": {
+      "passed": 76,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 26.85
+    },
+    "docker_linux_3_11_11": {
+      "passed": 76,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 6.81
+    }
+  },
+  "source_files_hashed": 40,
+  "core_python_files_checked": 22,
+  "audit_wrappers_syntax_checked": 3,
+  "temporary_schemas_remaining": 0,
+  "public_fixture_rows_retained": 6,
+  "public_indices": [
+    {
+      "indexname": "orders_pkey",
+      "indexdef": "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (order_id)"
+    },
+    {
+      "indexname": "orders_rider_history_idx",
+      "indexdef": "CREATE INDEX orders_rider_history_idx ON public.orders USING btree (rider_id, order_timestamp DESC, order_id DESC) INCLUDE (completion_timestamp, actual_delivery_time_min) WHERE ((split <> 'sealed_test'::text) AND (actual_delivery_time_min IS NOT NULL))"
+    },
+    {
+      "indexname": "orders_zone_known_inputs_idx",
+      "indexdef": "CREATE INDEX orders_zone_known_inputs_idx ON public.orders USING btree (city_zone, order_timestamp) INCLUDE (prep_time_min, order_id)"
+    }
+  ],
+  "known_password_scan": {
+    "files_scanned": 90,
+    "matches": 0
+  },
+  "broken_audit_links": [],
+  "member1_project_rows_regenerated_validated_loaded": 500000,
+  "nonsealed_feature_export_rows": 425000,
+  "sql_export_file": "data/member1_training_features.csv",
+  "member1_average_reference_parity": "FAIL: rounded reference differs by up to ~0.0005",
+  "known_sealed_input_policy": "PASS after correcting AI-added exclusion; sealed outcomes remain prohibited",
+  "learned_model_binaries_available": false,
+  "member2_git_head_present": false,
+  "commits_created": 0,
+  "push_or_merge_performed": false,
+  "system_python_upgraded_or_replaced": false
+}

@@ -1,0 +1,132 @@
+{
+  "inspected_branch": "feature/ml-pipeline",
+  "source_commit": "b52ec95908073331b9faacccd0fc46c5aa7453fa",
+  "main_commit": "18ddbf105fd1233f6aeb3828f49cb0b10895ac9e",
+  "member1_requirements_encoding": "UTF-16",
+  "member1_published_versions": {
+    "annotated-types": "0.8.0",
+    "catboost": "1.2.10",
+    "cloudpickle": "3.1.3",
+    "colorama": "0.4.6",
+    "contourpy": "1.3.2",
+    "cycler": "0.12.1",
+    "exceptiongroup": "1.3.2",
+    "fonttools": "4.65.0",
+    "graphviz": "0.21",
+    "iniconfig": "2.3.1",
+    "joblib": "1.6.0",
+    "kiwisolver": "1.5.1",
+    "matplotlib": "3.10.9",
+    "narwhals": "2.30.0",
+    "numpy": "2.2.6",
+    "packaging": "26.4",
+    "pandas": "2.3.3",
+    "pillow": "12.3.0",
+    "plotly": "7.2.0",
+    "pluggy": "1.7.0",
+    "pyarrow": "25.0.1",
+    "pydantic": "2.14.4",
+    "pydantic_core": "2.50.5",
+    "Pygments": "2.21.0",
+    "pyparsing": "3.3.3",
+    "pytest": "9.2.0",
+    "python-dateutil": "3.0.0",
+    "pytz": "2026.6",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3",
+    "six": "1.17.0",
+    "threadpoolctl": "3.8.0",
+    "tomli": "2.5.0",
+    "typing-inspection": "0.4.5",
+    "typing_extensions": "4.16.0",
+    "tzdata": "2026.6"
+  },
+  "shared_backend_pin_conflicts": {
+    "numpy": {
+      "backend": "2.2.5",
+      "member1": "2.2.6"
+    },
+    "pandas": {
+      "backend": "2.2.3",
+      "member1": "2.3.3"
+    },
+    "pydantic": {
+      "backend": "2.11.4",
+      "member1": "2.14.4"
+    },
+    "pydantic_core": {
+      "backend": "2.33.2",
+      "member1": "2.50.5"
+    },
+    "pytest": {
+      "backend": "8.3.5",
+      "member1": "9.2.0"
+    }
+  },
+  "python_support_declarations": [
+    {
+      "name": "numpy",
+      "version": "2.2.6",
+      "requires_python": ">=3.10",
+      "supports_310": true,
+      "supports_311": true
+    },
+    {
+      "name": "pandas",
+      "version": "2.3.3",
+      "requires_python": ">=3.9",
+      "supports_310": true,
+      "supports_311": true
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.7.2",
+      "requires_python": ">=3.10",
+      "supports_310": true,
+      "supports_311": true
+    },
+    {
+      "name": "catboost",
+      "version": "1.2.10",
+      "requires_python": "",
+      "supports_310": true,
+      "supports_311": true
+    },
+    {
+      "name": "scipy",
+      "version": "1.15.3",
+      "requires_python": ">=3.10",
+      "supports_310": true,
+      "supports_311": true
+    },
+    {
+      "name": "joblib",
+      "version": "1.6.0",
+      "requires_python": ">=3.10",
+      "supports_310": true,
+      "supports_311": true
+    },
+    {
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "requires_python": ">=3.10",
+      "supports_310": true,
+      "supports_311": true
+    },
+    {
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "requires_python": ">=3.8",
+      "supports_310": true,
+      "supports_311": true
+    }
+  ],
+  "tracked_learned_model_binaries": [],
+  "metadata_binding_missing_keys": [
+    "historical_feature_contract",
+    "input_features"
+  ],
+  "member1_feature_spec_version": "1.1.0",
+  "backend_historical_contract": "1.0",
+  "namespace_note": "These versions describe different JSON schemas; no equivalence asserted; actual precision mismatch is tested separately."
+}

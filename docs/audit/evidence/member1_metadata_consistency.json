@@ -1,0 +1,26 @@
+{
+  "source_commit": "b52ec95908073331b9faacccd0fc46c5aa7453fa",
+  "scope": "Training-only aggregate metadata check, no model fit/selection and no sealed labels",
+  "train_rows": 350000,
+  "declared": {
+    "global_delivery_median": 36.4,
+    "global_prep_median": 16.1,
+    "zone_prep_medians": {
+      "SemiUrban": 15.8,
+      "Suburban": 16.5,
+      "Urban": 15.9
+    },
+    "rider_rating_median": 4.64
+  },
+  "computed_from_verified_generator": {
+    "global_delivery_median": 36.4,
+    "global_prep_median": 16.1,
+    "zone_prep_medians": {
+      "SemiUrban": 15.8,
+      "Suburban": 16.5,
+      "Urban": 15.9
+    },
+    "rider_rating_median": 4.64
+  },
+  "exact_match": true
+}

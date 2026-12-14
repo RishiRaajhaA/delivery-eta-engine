@@ -1,0 +1,133 @@
+{
+  "scope": "Independently re-fetched published Python/wheel metadata; not actual artifact compatibility or Member 1 agreement",
+  "packages": [
+    {
+      "name": "numpy",
+      "version": "2.2.5",
+      "requires_python": ">=3.10",
+      "support": {
+        "3.10": {
+          "python_requirement_satisfied": true,
+          "windows_wheel": true
+        },
+        "3.11": {
+          "python_requirement_satisfied": true,
+          "windows_wheel": true
+        }
+      },
+      "source": "https://pypi.org/pypi/numpy/2.2.5/json"
+    },
+    {
+      "name": "pandas",
+      "version": "2.2.3",
+      "requires_python": ">=3.9",
+      "support": {
+        "3.10": {
+          "python_requirement_satisfied": true,
+          "windows_wheel": true
+        },
+        "3.11": {
+          "python_requirement_satisfied": true,
+          "windows_wheel": true
+        }
+      },
+      "source": "https://pypi.org/pypi/pandas/2.2.3/json"
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.6.1",
+      "requires_python": ">=3.9",
+      "support": {
+        "3.10": {
+          "python_requirement_satisfied": true,
+          "windows_wheel": true
+        },
+        "3.11": {
+          "python_requirement_satisfied": true,
+          "windows_wheel": true
+        }
+      },
+      "source": "https://pypi.org/pypi/scikit-learn/1.6.1/json"
+    },
+    {
+      "name": "catboost",
+      "version": "1.2.8",
+      "requires_python": "",
+      "support": {
+        "3.10": {
+          "python_requirement_satisfied": true,
+          "windows_wheel": true
+        },
+        "3.11": {
+          "python_requirement_satisfied": true,
+          "windows_wheel": true
+        }
+      },
+      "source": "https://pypi.org/pypi/catboost/1.2.8/json"
+    },
+    {
+      "name": "scipy",
+      "version": "1.15.3",
+      "requires_python": ">=3.10",
+      "support": {
+        "3.10": {
+          "python_requirement_satisfied": true,
+          "windows_wheel": true
+        },
+        "3.11": {
+          "python_requirement_satisfied": true,
+          "windows_wheel": true
+        }
+      },
+      "source": "https://pypi.org/pypi/scipy/1.15.3/json"
+    },
+    {
+      "name": "joblib",
+      "version": "1.4.2",
+      "requires_python": ">=3.8",
+      "support": {
+        "3.10": {
+          "python_requirement_satisfied": true,
+          "windows_wheel": true
+        },
+        "3.11": {
+          "python_requirement_satisfied": true,
+          "windows_wheel": true
+        }
+      },
+      "source": "https://pypi.org/pypi/joblib/1.4.2/json"
+    },
+    {
+      "name": "threadpoolctl",
+      "version": "3.6.0",
+      "requires_python": ">=3.9",
+      "support": {
+        "3.10": {
+          "python_requirement_satisfied": true,
+          "windows_wheel": true
+        },
+        "3.11": {
+          "python_requirement_satisfied": true,
+          "windows_wheel": true
+        }
+      },
+      "source": "https://pypi.org/pypi/threadpoolctl/3.6.0/json"
+    },
+    {
+      "name": "cloudpickle",
+      "version": "3.1.1",
+      "requires_python": ">=3.8",
+      "support": {
+        "3.10": {
+          "python_requirement_satisfied": true,
+          "windows_wheel": true
+        },
+        "3.11": {
+          "python_requirement_satisfied": true,
+          "windows_wheel": true
+        }
+      },
+      "source": "https://pypi.org/pypi/cloudpickle/3.1.1/json"
+    }
+  ]
+}

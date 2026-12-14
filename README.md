@@ -103,3 +103,7 @@ eta_minutes = predict_delivery_time(
     model_type="catboost",  # also supports "baseline" and "linear"
 )
 ```
+
+## Member 2 infrastructure integration preparation
+
+PostgreSQL, historical features and FastAPI are in `module_2_backend/`. See [integration handover](docs/integration/MEMBER1_HANDOVER.md) for isolated backend setup, project loading, full-precision SQL exports and outstanding model gates. Root requirements remain Member 1's published environment; do not combine them blindly with the backend lock. Python 3.11 is the final integration target.

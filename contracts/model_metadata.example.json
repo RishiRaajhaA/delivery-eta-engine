@@ -1,0 +1,9 @@
+{
+  "model_version": "REPLACE_WITH_FROZEN_MEMBER1_VERSION",
+  "historical_feature_contract": "1.0",
+  "input_features": [
+    "distance_km", "prep_time_min", "weather", "traffic_level", "rider_rating",
+    "active_orders", "vehicle_type", "city_zone", "is_festival", "order_timestamp",
+    "rider_avg_last_20", "rider_completed_order_count", "zone_avg_prep_last_hour"
+  ]
+}
