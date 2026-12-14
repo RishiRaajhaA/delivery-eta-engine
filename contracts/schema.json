@@ -1,0 +1,40 @@
+{
+  "dataset_name": "track_b_orders",
+  "version": "1.1.0",
+  "storage_timezone": "UTC",
+  "local_timezone": "Asia/Kolkata",
+  "wide_table": "orders",
+  "total_historical_orders": 500000,
+  "split_ratios": {
+    "train": 0.70,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "raw_columns": [
+    {"name": "order_id", "dtype": "int64", "postgresql_type": "BIGINT", "nullable": false, "inference_input": false},
+    {"name": "rider_id", "dtype": "int64", "postgresql_type": "INTEGER", "nullable": false, "inference_input": true},
+    {"name": "restaurant_id", "dtype": "int64", "postgresql_type": "INTEGER", "nullable": false, "inference_input": true},
+    {"name": "order_timestamp", "dtype": "datetime64[ns, UTC]", "postgresql_type": "TIMESTAMPTZ", "nullable": false, "inference_input": true},
+    {"name": "completion_timestamp", "dtype": "datetime64[ns, UTC]", "postgresql_type": "TIMESTAMPTZ", "nullable": false, "inference_input": false, "note": "Historical outcome only; must never be exposed at inference"},
+    {"name": "distance_km", "dtype": "float64", "postgresql_type": "DOUBLE PRECISION", "nullable": false, "min_exclusive": 0.0, "inference_input": true},
+    {"name": "prep_time_min", "dtype": "float64", "postgresql_type": "DOUBLE PRECISION", "nullable": false, "min_inclusive": 1.0, "inference_input": true},
+    {"name": "weather", "dtype": "string", "postgresql_type": "VARCHAR", "nullable": false, "allowed_values": ["Sunny", "Cloudy", "Rainy", "Stormy"], "inference_input": true},
+    {"name": "traffic_level", "dtype": "string", "postgresql_type": "VARCHAR", "nullable": false, "allowed_values": ["Low", "Medium", "High", "Severe"], "inference_input": true},
+    {"name": "rider_rating", "dtype": "float64", "postgresql_type": "DOUBLE PRECISION", "nullable": true, "min_inclusive": 1.0, "max_inclusive": 5.0, "inference_input": true},
+    {"name": "active_orders", "dtype": "int64", "postgresql_type": "INTEGER", "nullable": false, "min_inclusive": 0, "inference_input": true},
+    {"name": "vehicle_type", "dtype": "string", "postgresql_type": "VARCHAR", "nullable": false, "allowed_values": ["Bicycle", "Scooter", "Motorcycle"], "inference_input": true},
+    {"name": "city_zone", "dtype": "string", "postgresql_type": "VARCHAR", "nullable": false, "allowed_values": ["Urban", "Suburban", "SemiUrban"], "inference_input": true},
+    {"name": "is_festival", "dtype": "bool", "postgresql_type": "BOOLEAN", "nullable": false, "inference_input": true},
+    {"name": "actual_delivery_time_min", "dtype": "float64", "postgresql_type": "DOUBLE PRECISION", "nullable": false, "min_exclusive": 0.0, "inference_input": false, "is_target": true}
+  ],
+  "evaluation_csv_columns": [
+    "order_id",
+    "actual_min",
+    "baseline_min",
+    "linear_min",
+    "model_min",
+    "traffic_level",
+    "weather",
+    "is_festival"
+  ]
+}

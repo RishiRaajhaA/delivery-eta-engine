@@ -1,0 +1,29 @@
+# Environments & secrets
+.venv/
+venv/
+.env
+*.env.local
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Large generated datasets & model binaries (recreated via scripts)
+data/raw/
+data/processed/
+data/*.csv
+data/*.parquet
+!data/sample_orders_1k.csv
+artifacts/*.cbm
+artifacts/*.joblib
+artifacts/*.pkl
+evaluation_handover/*.parquet
+evaluation_handover/*.csv
+
+# Logs & OS artifacts
+*.log
+catboost_info/
+.DS_Store
+Thumbs.db
