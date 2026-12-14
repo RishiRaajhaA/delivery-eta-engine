@@ -1,0 +1,206 @@
+{
+  "packages_checked": 49,
+  "all_declare_support_for": [
+    "3.10.11",
+    "3.11.11"
+  ],
+  "scope": "installed metadata only; combined runtime executed on Linux 3.11, not Windows 3.10",
+  "packages": {
+    "annotated-types": {
+      "version": "0.8.0",
+      "requires_python": ">=3.10"
+    },
+    "anyio": {
+      "version": "4.16.0",
+      "requires_python": ">=3.10"
+    },
+    "catboost": {
+      "version": "1.2.10",
+      "requires_python": ""
+    },
+    "certifi": {
+      "version": "2026.11.20",
+      "requires_python": ">=3.7"
+    },
+    "click": {
+      "version": "8.5.1",
+      "requires_python": ">=3.10"
+    },
+    "cloudpickle": {
+      "version": "3.1.3",
+      "requires_python": ">=3.8"
+    },
+    "colorama": {
+      "version": "0.4.6",
+      "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,!=3.6.*,>=2.7"
+    },
+    "contourpy": {
+      "version": "1.3.2",
+      "requires_python": ">=3.10"
+    },
+    "cycler": {
+      "version": "0.12.1",
+      "requires_python": ">=3.8"
+    },
+    "exceptiongroup": {
+      "version": "1.3.2",
+      "requires_python": ">=3.7"
+    },
+    "fastapi": {
+      "version": "0.115.12",
+      "requires_python": ">=3.8"
+    },
+    "fonttools": {
+      "version": "4.65.0",
+      "requires_python": ">=3.10"
+    },
+    "graphviz": {
+      "version": "0.21",
+      "requires_python": ">=3.9"
+    },
+    "h11": {
+      "version": "0.16.0",
+      "requires_python": ">=3.8"
+    },
+    "httpcore": {
+      "version": "1.0.9",
+      "requires_python": ">=3.8"
+    },
+    "httpx": {
+      "version": "0.28.1",
+      "requires_python": ">=3.8"
+    },
+    "idna": {
+      "version": "3.22",
+      "requires_python": ">=3.10"
+    },
+    "iniconfig": {
+      "version": "2.3.1",
+      "requires_python": ">=3.10"
+    },
+    "joblib": {
+      "version": "1.6.0",
+      "requires_python": ">=3.10"
+    },
+    "kiwisolver": {
+      "version": "1.5.1",
+      "requires_python": ">=3.10"
+    },
+    "matplotlib": {
+      "version": "3.10.9",
+      "requires_python": ">=3.10"
+    },
+    "narwhals": {
+      "version": "2.30.0",
+      "requires_python": ">=3.10"
+    },
+    "numpy": {
+      "version": "2.2.6",
+      "requires_python": ">=3.10"
+    },
+    "packaging": {
+      "version": "26.4",
+      "requires_python": ">=3.10"
+    },
+    "pandas": {
+      "version": "2.3.3",
+      "requires_python": ">=3.9"
+    },
+    "pillow": {
+      "version": "12.3.0",
+      "requires_python": ">=3.10"
+    },
+    "plotly": {
+      "version": "7.2.0",
+      "requires_python": ">=3.10"
+    },
+    "pluggy": {
+      "version": "1.7.0",
+      "requires_python": ">=3.10"
+    },
+    "psycopg": {
+      "version": "3.2.9",
+      "requires_python": ">=3.8"
+    },
+    "psycopg-binary": {
+      "version": "3.2.9",
+      "requires_python": ">=3.8"
+    },
+    "pyarrow": {
+      "version": "25.0.1",
+      "requires_python": ">=3.10"
+    },
+    "pydantic": {
+      "version": "2.14.4",
+      "requires_python": ">=3.10"
+    },
+    "pydantic_core": {
+      "version": "2.50.5",
+      "requires_python": ">=3.10"
+    },
+    "Pygments": {
+      "version": "2.21.0",
+      "requires_python": ">=3.9"
+    },
+    "pyparsing": {
+      "version": "3.3.3",
+      "requires_python": ">=3.9"
+    },
+    "pytest": {
+      "version": "9.2.0",
+      "requires_python": ">=3.10"
+    },
+    "python-dateutil": {
+      "version": "3.0.0",
+      "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7"
+    },
+    "python-dotenv": {
+      "version": "1.1.0",
+      "requires_python": ">=3.9"
+    },
+    "pytz": {
+      "version": "2026.6",
+      "requires_python": ""
+    },
+    "scikit-learn": {
+      "version": "1.7.2",
+      "requires_python": ">=3.10"
+    },
+    "scipy": {
+      "version": "1.15.3",
+      "requires_python": ">=3.10"
+    },
+    "six": {
+      "version": "1.17.0",
+      "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*"
+    },
+    "starlette": {
+      "version": "0.46.2",
+      "requires_python": ">=3.9"
+    },
+    "threadpoolctl": {
+      "version": "3.8.0",
+      "requires_python": ">=3.10"
+    },
+    "tomli": {
+      "version": "2.5.0",
+      "requires_python": ">=3.8"
+    },
+    "typing-inspection": {
+      "version": "0.4.5",
+      "requires_python": ">=3.10"
+    },
+    "typing_extensions": {
+      "version": "4.16.0",
+      "requires_python": ">=3.9"
+    },
+    "tzdata": {
+      "version": "2026.6",
+      "requires_python": ">=2"
+    },
+    "uvicorn": {
+      "version": "0.34.2",
+      "requires_python": ">=3.9"
+    }
+  }
+}

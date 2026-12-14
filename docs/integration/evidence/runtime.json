@@ -1,0 +1,8 @@
+{
+  "python": "3.11.11",
+  "backend_tests": "passed; see backend311.xml",
+  "pip_check": "passed",
+  "member1_inference_import": "passed",
+  "real_artifact_loading": "BLOCKED: no learned binaries",
+  "training_environment_identity": "published requirements only; final artifact provenance pending"
+}

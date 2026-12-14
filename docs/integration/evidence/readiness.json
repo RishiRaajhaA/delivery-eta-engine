@@ -1,0 +1,61 @@
+{
+  "branch": "integration/module2-readiness",
+  "base_main": "18ddbf105fd1233f6aeb3828f49cb0b10895ac9e",
+  "implementation_commit": "356e999daa29fcdc0e6976bb428cd77041874fcb",
+  "git_author": "Karthikeya Gutta <karthik046g@gmail.com>",
+  "backup_files_verified": 90,
+  "project_database": "delivery_eta_project",
+  "project_split_counts": [
+    {
+      "split": "sealed_test",
+      "n": 75000
+    },
+    {
+      "split": "train",
+      "n": 350000
+    },
+    {
+      "split": "validation",
+      "n": 75000
+    }
+  ],
+  "demo_rows_retained": 6,
+  "sealed_export_rows": 75000,
+  "sealed_export_unique_ids": 75000,
+  "sealed_csv_outcomes_absent": true,
+  "sealed_csv_live_parity_samples": 4,
+  "sample_tolerance": 1e-12,
+  "http": {
+    "health": {
+      "status": 503,
+      "body": {
+        "status": "not_ready",
+        "database": "up",
+        "model_version": "unavailable",
+        "temporary_predictor": false
+      }
+    },
+    "version": {
+      "status": 200,
+      "body": {
+        "model_version": "unavailable",
+        "git_commit_sha": "356e999daa29fcdc0e6976bb428cd77041874fcb",
+        "historical_feature_contract": "1.0"
+      }
+    }
+  },
+  "final_model_integration": "BLOCKED: artifacts, SQL agreement, nullable policy and final training provenance required",
+  "python310": {
+    "passed": 86,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 16.58
+  },
+  "python311_combined": {
+    "passed": 86,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 12.42
+  },
+  "no_push_or_main_merge": true
+}

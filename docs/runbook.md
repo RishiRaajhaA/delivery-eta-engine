@@ -1,3 +1,5 @@
+> Current integration workflow: [Member 1 handover](integration/MEMBER1_HANDOVER.md). Use its dedicated project database, full-precision label-free scoring exports and verified binding. Historical minimal metadata instructions below are superseded.
+
 # Setup, operation and integration
 
 Use the root README commands on Windows. Keep the existing Python 3.10.11 installation for local development; Module 2 supports both 3.10 and 3.11, with Python 3.11 retained as the final shared integration target. No system upgrade is needed. `requirements-lock.txt` pins the backend environment; `requirements.txt` records direct dependency choices. See [Python compatibility](python_compatibility.md) for isolated 3.11 checks, proposed shared ML pins and the real-artifact compatibility gate. No cloud credentials or service is required.
