@@ -16,7 +16,7 @@ if (-not (Test-Path -LiteralPath '.env')) {
     $generator.GetBytes($bytes)
     $generator.Dispose()
     $secret = [Convert]::ToBase64String($bytes)
-    $contents = (Get-Content -LiteralPath '.env.example' -Raw).Replace('POSTGRES_PASSWORD=', "POSTGRES_PASSWORD=$secret")
+    $contents = (Get-Content -LiteralPath 'module_2_backend/backend.env.example' -Raw).Replace('POSTGRES_PASSWORD=', "POSTGRES_PASSWORD=$secret")
     [IO.File]::WriteAllText((Join-Path (Get-Location) '.env'), $contents)
 }
 docker compose up -d --wait

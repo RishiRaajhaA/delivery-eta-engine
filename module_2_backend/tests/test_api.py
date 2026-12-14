@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 from module_2_backend.api.main import create_app
 from module_2_backend.services.feature_service import get_live_features
 from module_2_backend.services.prediction_service import PredictionService
-from module_2_backend.tests.conftest import order
+from module_2_backend.tests.conftest import order, binding_fixture
 
 
 @pytest.fixture
@@ -88,8 +88,7 @@ def test_member1_adapter_contract_and_prediction_parity(monkeypatch, tmp_path):
     fake.predict_delivery_time = lambda f: f['prep_time_min'] + f['distance_km']
     monkeypatch.setitem(sys.modules, fake.__name__, fake)
     path = tmp_path / 'metadata.json'
-    path.write_text(json.dumps(dict(model_version='interface-test-v1', historical_feature_contract='1.0',
-                                    input_features=['prep_time_min', 'distance_km'])))
+    path.write_text(json.dumps(binding_fixture(tmp_path, monkeypatch)))
     monkeypatch.setenv('MODEL_MODE', 'member1')
     monkeypatch.setenv('MODEL_MODULE', fake.__name__)
     monkeypatch.setenv('MODEL_METADATA', str(path))

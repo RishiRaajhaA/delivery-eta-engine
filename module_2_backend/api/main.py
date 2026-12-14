@@ -83,7 +83,8 @@ def create_app(predictor=None, feature_lookup=None, db_check=None):
             logger.error('database_health_failed error_type=%s', type(exc).__name__)
             database = False
         model = app.state.model
-        ready = database and model is not None and model.predictor is not None
+        ready = (database and model is not None and model.predictor is not None
+                 and bool(getattr(model, 'initialized', False)))
         return JSONResponse(status_code=200 if ready else 503, content={
             'status': 'ready' if ready else 'not_ready', 'database': 'up' if database else 'down',
             'model_version': model.version if model else 'unavailable',
@@ -92,7 +93,7 @@ def create_app(predictor=None, feature_lookup=None, db_check=None):
     @app.post('/predict', response_model=Prediction)
     def predict(order: Order):
         model = app.state.model
-        if model is None or model.predictor is None:
+        if model is None or model.predictor is None or not getattr(model, 'initialized', False):
             raise HTTPException(503, 'model unavailable')
         inputs = order.model_dump()
         try:

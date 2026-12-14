@@ -5,7 +5,8 @@ import psycopg
 from dotenv import load_dotenv
 from psycopg.rows import dict_row
 
-load_dotenv(Path(__file__).resolve().parents[2] / '.env')
+load_dotenv(Path(os.environ['MODULE2_ENV_FILE']) if os.getenv('MODULE2_ENV_FILE')
+            else Path(__file__).resolve().parents[2] / '.env')
 SQL_DIR = Path(__file__).parent
 
 

@@ -5,6 +5,8 @@ import os
 from numbers import Real
 from pathlib import Path
 
+from module_2_backend.services.model_binding import verify_binding
+
 
 class ModelUnavailable(RuntimeError):
     pass
@@ -16,11 +18,13 @@ class PredictionService:
         self.temporary = False
         self.predictor = None
         self.required_features = []
+        self.initialized = False
         mode = os.getenv('MODEL_MODE', 'unavailable')
         if mode == 'temporary':
             self.version = 'temporary-plumbing-v1'
             self.temporary = True
             self.predictor = self._temporary_prediction
+            self.initialized = True
         elif mode == 'member1':
             try:
                 metadata = json.loads(Path(os.environ['MODEL_METADATA']).read_text(encoding='utf-8'))
@@ -33,10 +37,14 @@ class PredictionService:
                     or not all(isinstance(x, str) and x.strip() for x in self.required_features)
                     or len(set(self.required_features)) != len(self.required_features)):
                     raise ValueError('invalid metadata')
+                smoke = verify_binding(metadata)
                 module = importlib.import_module(os.getenv('MODEL_MODULE', 'module_1_ml.inference.predict'))
                 self.predictor = module.predict_delivery_time
                 if not callable(self.predictor):
                     raise ValueError('predict_delivery_time must be callable')
+                # Force lazy artifact/preprocessor loading and a valid prediction.
+                self.predict_delivery_time(smoke)
+                self.initialized = True
             except Exception as exc:
                 self.version = 'unavailable'
                 raise ModelUnavailable('model initialization failed') from exc

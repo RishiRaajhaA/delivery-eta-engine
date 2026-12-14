@@ -186,7 +186,8 @@ def test_utf8_model_metadata_is_preserved_on_windows(monkeypatch, tmp_path):
     module = ModuleType('audit_unicode_model')
     module.predict_delivery_time = lambda _: 12.0
     monkeypatch.setitem(sys.modules, module.__name__, module)
-    metadata = dict(model_version='model-配送-v1', historical_feature_contract='1.0', input_features=['distance_km'])
+    from module_2_backend.tests.conftest import binding_fixture
+    metadata = binding_fixture(tmp_path, monkeypatch, version='model-配送-v1')
     path = tmp_path/'metadata.json'
     path.write_text(json.dumps(metadata, ensure_ascii=False), encoding='utf-8')
     monkeypatch.setenv('MODEL_MODE','member1')
