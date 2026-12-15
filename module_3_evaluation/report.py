@@ -60,7 +60,8 @@ def render_evaluation_report(payload: dict) -> str:
         "Inputs: `evaluation_handover/validation_predictions.csv`, "
         "`festival_predictions.csv`, the matching feature parquet files, and "
         "`artifacts/catboost_model.cbm` for SHAP. "
-        "Plots and JSON land in `module_3_evaluation/reports/`.",
+        "Plots (`mae_comparison.png`, `shap_mean_abs.png`, residual histograms, and operating-slice charts) "
+        "and JSON summaries land in `module_3_evaluation/reports/`.",
         "",
     ]
     return "\n".join(lines).rstrip() + "\n"
@@ -140,7 +141,7 @@ def render_recommendations(payload: dict) -> str:
             f"{selected['p90_abs_error']:.2f} minutes, and "
             f"{selected['underprediction_rate'] * 100:.1f}% are promised a time that is too short. "
             "Show a window, not a single minute. A practical validation window is the point prediction "
-            f"plus about {selected['p90_abs_error']:.0f} minutes on the late side when the order matches "
+            f"plus about {selected['p90_abs_error']:.1f} minutes on the late side when the order matches "
             "a high-error condition below."
         ),
         "",
@@ -334,8 +335,8 @@ def _festival_recommendation(payload: dict) -> str:
     return (
         f"On festival-shift orders the same frozen model is off by {shift['festival_mae']:.2f} minutes MAE, "
         f"{extra:.2f} minutes worse than its validation MAE of {shift['validation_mae']:.2f}. "
-        f"Keep serving CatBoost. Widen the customer window by about {extra:.0f} minutes during festival weeks, "
-        f"and treat {selected['p90_abs_error']:.0f} minutes as the late-side cushion for the noisiest festival orders. "
+        f"Keep serving CatBoost. Widen the customer window by about {extra:.1f} minutes during festival weeks, "
+        f"and treat {selected['p90_abs_error']:.1f} minutes as the late-side cushion for the noisiest festival orders. "
         "Staff the severe-traffic and storm slots first. Those are the cells where prep, batching, and incidents stack."
     )
 
@@ -363,15 +364,15 @@ def _condition_recommendations(payload: dict) -> str:
             direction = "Average absolute error is not the problem; short quotes are more common in this cell."
         lines.append(
             f"- **{row['condition']}: {row['level']}.** MAE {row['mae']:.2f} minutes on {row['n']} validation orders. "
-            f"{direction} For this cell, pad the displayed upper bound toward the slice P90 of {row['p90_abs_error']:.0f} minutes."
+            f"{direction} For this cell, pad the displayed upper bound toward the slice P90 of {row['p90_abs_error']:.1f} minutes."
         )
     if festival_rows:
-        top = festival_rows[0]
-        lines.append(
-            f"- **Festival, {top['condition']}: {top['level']}.** "
-            f"This is the weakest festival cell in the handover (MAE {top['mae']:.2f} minutes, n={top['n']}). "
-            "Put extra riders there before adding a blanket festival delay on easy short trips."
-        )
+        for top in festival_rows[:3]:
+            lines.append(
+                f"- **Festival, {top['condition']}: {top['level']}.** "
+                f"MAE {top['mae']:.2f} minutes (P90 {top['p90_abs_error']:.1f} min, n={top['n']}). "
+                "Add buffer and dispatch capacity to this slice rather than applying a blanket delay to short urban trips."
+            )
     return "\n".join(lines)
 
 
