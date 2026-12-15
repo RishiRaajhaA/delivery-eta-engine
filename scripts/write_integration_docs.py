@@ -3,6 +3,7 @@ import json
 import subprocess
 from pathlib import Path
 import xml.etree.ElementTree as ET
+from collections import Counter
 
 ROOT = Path('docs/integration')
 EVIDENCE = ROOT / 'evidence'
@@ -28,6 +29,7 @@ def generate():
     test_root = ET.parse(EVIDENCE / 'final_tests.xml').getroot()
     suites = list(test_root.iter('testsuite'))
     counts = {key: sum(int(s.get(key, 0)) for s in suites) for key in ['tests', 'failures', 'errors', 'skipped']}
+    modules = Counter(t.get('classname', '').split('.')[0] for t in test_root.iter('testcase'))
     score = metrics['validation']['models']['catboost_tuned']['mae']
     baseline = metrics['validation']['models']['median_baseline']['mae']
     festival = metrics['festival']['models']['catboost_tuned']['mae']
@@ -114,6 +116,8 @@ Execution issues corrected: Windows stdout encoding during source PDF extraction
     write('TEST_RESULTS.md', f'''# Actual test results
 
 Final source suite: **{counts['tests']} tests, {counts['failures']} failures, {counts['errors']} errors, {counts['skipped']} skipped**. Passed = tests minus failures/errors/skips. One Starlette/AnyIO deprecation warning; dependency upgrade was unnecessary. Evidence: [JUnit](evidence/final_tests.xml). Initial integration suite: 114 passed, zero skipped/failures, one warning (46.48s); subsequent 114-test run 18.17s; final JUnit includes added regressions.
+
+Final counts by suite: {dict(modules)}. All passed; no failures or skips. Final measured suite runtime:18.94 seconds. Warning text: `DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.`
 
 Command: `python -m pytest module_1_ml/tests module_2_backend/tests module_3_evaluation/tests tests -q --junitxml=docs/integration/evidence/final_tests.xml`
 

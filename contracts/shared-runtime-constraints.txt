@@ -1,13 +1,2 @@
-# Historical pre-handover proposal; NOT the now-published Member 1 runtime.
-# See docs/audit/MEMBER_1_INTEGRATION_REVIEW.md for actual observed pins/conflicts.
-# Retained to reproduce the original resolver probe, not to load their artifacts.
-# Backend pins remain unchanged. Do not retrain or reserialize existing artifacts
-# just to adopt these versions: reconcile against the actual training manifest.
-numpy==2.2.5
-pandas==2.2.3
-scikit-learn==1.6.1
-catboost==1.2.8
-scipy==1.15.3
-joblib==1.4.2
-threadpoolctl==3.6.0
-cloudpickle==3.1.1
+# Canonical integration constraints.
+-c ../requirements.txt

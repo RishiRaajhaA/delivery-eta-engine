@@ -115,3 +115,14 @@ def test_direct_inference_rejects_invalid_active_orders(value):
               'weather': 'Sunny', 'traffic_level': 'Low', 'vehicle_type': 'Scooter', 'city_zone': 'Urban'}
     with pytest.raises(ValueError, match='active_orders'):
         _validate_inference_inputs(inputs)
+
+
+def test_committed_frozen_package_preserves_checksum_bytes():
+    import json
+    import hashlib
+    root = Path(__file__).resolve().parents[1]
+    freeze = json.loads((root / 'artifacts/freeze.json').read_text())
+    for name, digest in freeze['artifact_sha256'].items():
+        assert hashlib.sha256((root / 'artifacts' / name).read_bytes()).hexdigest() == digest
+    binding = json.loads((root / 'artifacts/serving_binding.json').read_text())
+    assert hashlib.sha256((root / 'contracts/feature_definitions.json').read_bytes()).hexdigest() == binding['feature_contract_sha256']

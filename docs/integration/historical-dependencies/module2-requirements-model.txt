@@ -1,0 +1,11 @@
+# Historical pre-handover proposal, retained for the original resolver probe.
+# NOT the published Member 1 runtime; reconcile using the integration review
+# before loading its artifacts. Not an approved combined environment.
+# Not installed by the backend setup script.
+-c ../contracts/shared-runtime-constraints.txt
+scikit-learn==1.6.1
+catboost==1.2.8
+scipy==1.15.3
+joblib==1.4.2
+threadpoolctl==3.6.0
+cloudpickle==3.1.1
