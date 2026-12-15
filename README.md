@@ -2,7 +2,7 @@
 
 Food delivery duration prediction system for **ValueHealth AI · Track B (Food Delivery Time Prediction)**.
 
-> **Current Repository Scope:** Member 1 (`RishiRaajhaA`) — predictive intelligence (`contracts/`, `module_1_ml/`, `DATA.md`, `evaluation_handover/`). Member 3 (VIGNESVARAN) — evaluation, explainability, and the operations note (`module_3_evaluation/`, `docs/evaluation.md`, `docs/error_analysis.md`, `docs/recommendations.md`). Infrastructure, PostgreSQL, and the API (Member 2) are still to be merged.
+> **Current Repository Scope:** Member 1 (`RishiRaajhaA`) — predictive intelligence (`contracts/`, `module_1_ml/`, `DATA.md`, `evaluation_handover/`). Member 3 (`K A VIGNESVARAN`) — independent evaluation, residual analysis, TreeSHAP/permutation explainability, festival-shift robustness, and operations recommendations (`module_3_evaluation/`, `docs/evaluation.md`, `docs/error_analysis.md`, `docs/recommendations.md`, `AI_USAGE.md`). Infrastructure, PostgreSQL, and the API (Member 2) are still to be merged.
 
 ---
 
@@ -106,22 +106,45 @@ eta_minutes = predict_delivery_time(
 
 ---
 
-## 6. Member 3 — Evaluation (`VIGNESVARAN`)
+## 6. Member 3 — Performance & Reliability (`K A VIGNESVARAN`)
 
-Independent check of the frozen `v1.0.0` CatBoost model. This module does not retrain and does not open sealed test labels.
+Independent evaluation, explainability, robustness analysis, and operational recommendations for the frozen `v1.0.0` CatBoost model. This module never retrains models, never alters Member 1 features, and never opens sealed test labels (`test_labels_sealed.parquet`).
 
-| Output | Path |
-|---|---|
-| Metrics, residual plots, SHAP, robustness | [module_3_evaluation/](module_3_evaluation/README.md) |
-| Evaluation report | [docs/evaluation.md](docs/evaluation.md) |
-| Error analysis | [docs/error_analysis.md](docs/error_analysis.md) |
-| Operations recommendations | [docs/recommendations.md](docs/recommendations.md) |
+### Scope & Deliverables Owned (`K A VIGNESVARAN`)
 
-Requires the handover CSVs and parquet files from `python -m module_1_ml.models.train` (those files are gitignored and recreated by that command). SHAP also needs `artifacts/catboost_model.cbm`.
+| Component | Path | Responsibility |
+|---|---|---|
+| Core Metrics & Contract Loader | [module_3_evaluation/metrics.py](module_3_evaluation/metrics.py) | Validates handover CSV schema, detects duplicate `order_id`s, and computes MAE, RMSE, mean residual (`predicted − actual`), P90 absolute error, under-prediction rate, and improvement over the median baseline |
+| Residual & Diagnostic Plotting | [module_3_evaluation/residual_analysis.py](module_3_evaluation/residual_analysis.py) | Residual summary statistics (`share_underpredicted`, `share_abs_error_over_10`) and 11 diagnostic PNG charts under [module_3_evaluation/reports/plots/](module_3_evaluation/reports/plots/mae_comparison.png) |
+| Explainability (TreeSHAP + Permutation) | [module_3_evaluation/explainability.py](module_3_evaluation/explainability.py) | CatBoost TreeSHAP (`ShapValues`) and permutation MAE importance on a 1,000-row validation sample (`seed=42`), framed strictly as model associations rather than causal effects |
+| Robustness & Failure Slicing | [module_3_evaluation/robustness.py](module_3_evaluation/robustness.py) | Quantifies festival-shift MAE degradation and slices errors across 10 operating conditions (traffic, weather, festival flag, peak period, weekday/weekend, vehicle, city zone, distance band, active orders, rider cold start) to flag unreliable cells |
+| Report Renderer & CLI Entrypoint | [module_3_evaluation/report.py](module_3_evaluation/report.py), [module_3_evaluation/run_evaluation.py](module_3_evaluation/run_evaluation.py) | Reproducible `python -m module_3_evaluation.run_evaluation` pipeline writing JSON summaries, plots, and Markdown reports to `module_3_evaluation/reports/` and `docs/` |
+| Evaluation Reports & Ops Note | [docs/evaluation.md](docs/evaluation.md), [docs/error_analysis.md](docs/error_analysis.md), [docs/recommendations.md](docs/recommendations.md) | Full evaluation report, operating-slice error analysis, and a 1-page operational dispatch recommendations note |
+| Module Docs & AI Usage Log | [module_3_evaluation/README.md](module_3_evaluation/README.md), [AI_USAGE.md](AI_USAGE.md) | Usage instructions, handover contract documentation, residual sign convention, and 3 verified AI mistakes caught during review |
+| Automated Evaluation Tests | [module_3_evaluation/tests/test_metrics.py](module_3_evaluation/tests/test_metrics.py) | Unit and integration tests for metrics, residual sign, duplicate-order rejection, slice ordering/flagging, festival degradation, plots, permutation MAE, TreeSHAP, and end-to-end report generation |
+
+### Key Findings on Frozen `v1.0.0` Handover
+
+1. **Validation Accuracy (`75,000` orders, [docs/evaluation.md](docs/evaluation.md)):**
+   - `catboost_tuned` achieves **3.0012 min MAE** (RMSE `4.0727`, mean residual `-0.2337`, P90 `6.0330`, `50.3%` under-predicted), cutting MAE by **11.3363 min (`79.07%`)** relative to `median_baseline` (`14.3375` min) and outperforming `linear_regression` (`7.0576` min).
+2. **Festival-Shift Robustness (`25,000` orders, [docs/error_analysis.md](docs/error_analysis.md)):**
+   - Under festival shift, `catboost_tuned` MAE rises from `3.0012` to **4.4265 min** (**`+1.4253` min / `+47.49%`**), with systematic under-prediction (`-3.1557` min mean residual; `73.5%` under-predicted; P90 `8.9491` min).
+   - Flagged unreliable slices (`n >= 100`): `Distance band: 10km+` on validation (MAE `3.60` min, P90 `7.39` min, `n=4,097`), and on festival shift `Distance band: 10km+` (`9.18` min MAE, P90 `19.77` min, `n=1,427`), `Weather: Stormy` (`6.72` min MAE, `n=242`), `Vehicle: Bicycle` (`6.54` min MAE, `n=5,192`), `City zone: SemiUrban` (`5.35` min MAE, `n=5,014`), and `Distance band: 5-10km` (`5.11` min MAE, `n=5,602`).
+3. **Model Explainability (`1,000`-row validation sample, [explainability.json](module_3_evaluation/reports/explainability.json)):**
+   - TreeSHAP and permutation MAE agree on the top 6 predictive drivers: `distance_km` (`10.5398` mean \|SHAP\| / `+12.4716` min permutation MAE), `vehicle_type` (`6.0221` / `+6.0040`), `prep_time_min` (`4.5007` / `+3.9162`), `active_orders` (`4.4388` / `+3.8296`), `traffic_level` (`2.3311` / `+2.0462`), and `weather` (`2.0720` / `+1.4253`).
+4. **Operational Recommendations ([docs/recommendations.md](docs/recommendations.md)):**
+   - Serve `catboost_tuned` with prediction intervals (`~6.0` min upper cushion on normal high-error cells, `+1.4` min wider window and `8.9` min tail cushion during festival weeks), prioritizing rider capacity on `10km+`, `Stormy`, and `Bicycle` dispatches.
+
+### Generated Outputs & How to Run
+
+- **JSON summaries:** [metrics.json](module_3_evaluation/reports/metrics.json), [robustness.json](module_3_evaluation/reports/robustness.json), [explainability.json](module_3_evaluation/reports/explainability.json)
+- **Plots:** `mae_comparison.png`, `residual_hist_validation.png`, `residual_vs_predicted_validation.png`, `residual_hist_festival.png`, `shap_mean_abs.png`, and validation/festival `traffic_level`, `weather`, and `peak_period` MAE charts under `module_3_evaluation/reports/plots/`
+
+Requires the handover CSVs and parquet files from `python -m module_1_ml.models.train` (gitignored and recreated by that command) and `artifacts/catboost_model.cbm` for SHAP.
 
 ```powershell
 .\.venv\Scripts\python.exe -m module_3_evaluation.run_evaluation
 .\.venv\Scripts\python.exe -m pytest module_3_evaluation/tests -v
 ```
 
-Primary metric is validation MAE in minutes, reported next to the median baseline. Residual is predicted minus actual. Festival-shift degradation is scored on `festival_predictions.csv`. TreeSHAP is CatBoost `ShapValues` on 1,000 validation rows; permutation MAE is the check that the model uses those columns. Associations are not presented as causes.
+Current status: **10/10 Member 3 tests passing** (**17/17 combined** across `module_3_evaluation/tests` and `module_1_ml/tests`).
