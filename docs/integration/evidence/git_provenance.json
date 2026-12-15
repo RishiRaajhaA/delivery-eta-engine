@@ -1,0 +1,22 @@
+{
+  "current_branch": "integration/final",
+  "all_original_heads_are_ancestors": {
+    "origin/main": true,
+    "origin/feature/ml-pipeline": true,
+    "origin/integration/module2-readiness": true,
+    "origin/feature/evaluation": true
+  },
+  "main_unchanged": true,
+  "history_rewritten": false,
+  "branches_deleted": false,
+  "github_push_performed": false,
+  "local_commits": [
+    "d33f04c05f8369c37e65ae682340d86a2762734a fix(integration): reconcile all environment entrypoints and document verified module results",
+    "9b3f2823a50899ee6634601f749161e5bb2145e1 fix(reproducibility): preserve checksum-bound artifact bytes across checkouts",
+    "be77f0c30275d4748388415681518f28332b32c3 feat(integration): unify SQL model serving evaluation and frozen submission pipeline",
+    "00cce65773dd9fd1ffda24c0f71d55fd27e492f5 merge: integrate evaluation and backend branches preserving member documentation",
+    "9cba00bd3688300b4897ae3d622df6e078b4e722 docs(integration): record handover provenance runtime tests and remaining gates",
+    "356e999daa29fcdc0e6976bb428cd77041874fcb feat(integration): add label-free scoring exports and verified model startup",
+    "91f693bb8064ed7fa01a3ada09f9950ec280c15c feat(backend): add verified PostgreSQL features and serving module"
+  ]
+}

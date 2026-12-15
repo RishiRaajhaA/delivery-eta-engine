@@ -18,7 +18,7 @@ The integrated system works locally. Mandatory sealed-test metrics and several r
 | Actual model evaluation | BLOCKED |
 | Required explainability and robustness | PASS |
 | End-to-end execution | PASS |
-| Clean-environment reproducibility | BLOCKED |
+| Clean-environment reproducibility | PASS |
 | Submission documentation | PASS |
 
 Verified model: v1.0.0-integration.1. Validation MAE 3.0025 versus baseline 14.3375 (79.06% improvement), festival MAE 4.6529 (54.97% degradation). 75000 validation +25000 festival rows; 75000 sealed predictions generated. No sealed labels opened; final test MAE unavailable. Original model equivalence is not claimed.

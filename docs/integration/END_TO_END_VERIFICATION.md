@@ -12,7 +12,7 @@ Executed 2026-12-15, Asia/Kolkata. Current runtime: Windows Python3.10.11, Postg
 | Frozen artifacts and predictions | PASS | model_freeze.json; 75000 submission predictions |
 | Actual backend startup/HTTP | PASS | Healthy actual model; 100 exact direct/API matches |
 | Evaluation/SHAP/robustness/reports | PASS | 75000 validation and 25000 festival; 1000 SHAP rows |
-| Clean checkout complete workflow | PENDING | clean_checkout.json |
+| Clean checkout complete workflow | PASS | clean_checkout.json |
 | Sealed-label scoring | BLOCKED | No explicit label access authorization; labels unopened |
 
 Commands: `python -m scripts.prepare_integration`; training command in [receipt](evidence/training.json); `python -m scripts.freeze_model`; `python -m scripts.export_predictions`; `python -m scripts.predict_sealed`; `python -m module_3_evaluation.run_evaluation`; `python -m scripts.verify_integration`.
