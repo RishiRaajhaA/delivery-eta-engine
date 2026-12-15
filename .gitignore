@@ -43,3 +43,6 @@ reports/integration/
 !artifacts/catboost_model.cbm
 !artifacts/baseline.joblib
 !artifacts/linear_regression.joblib
+
+# Small execution logs are intentional verification evidence.
+!docs/integration/evidence/*.log
