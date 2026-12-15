@@ -1,6 +1,6 @@
 # Evaluation report
 
-Frozen model `v1.0.0-integration.1` / `catboost_tuned`. Scores below are recomputed from the Member 1 handover files. The sealed test labels were not opened.
+Frozen model `v1.0.0-integration.1` / `catboost_tuned`. Scores below are recomputed from the Member 1 handover files. This validation/festival report did not open sealed test labels; the separately authorized final held-out score is recorded below.
 
 ## Metric definitions
 
@@ -92,3 +92,7 @@ python -m module_3_evaluation.run_evaluation
 ```
 
 Inputs: `evaluation_handover/validation_predictions.csv`, `festival_predictions.csv`, the matching feature parquet files, and `artifacts/catboost_model.cbm` for SHAP. Plots (`mae_comparison.png`, `shap_mean_abs.png`, residual histograms, and operating-slice charts) and JSON summaries land in `module_3_evaluation/reports/`.
+
+## Final sealed-test evaluation
+
+Final authorized held-out score: 75,000 orders, baseline MAE 13.5573 minutes (`13.5572969333`), CatBoost MAE 3.0049 minutes (`3.0048943867`), improvement 77.84% (`77.83559362%`). Model/predictions remain unchanged; labels were opened only by the separate guarded evaluator after a committed freeze, never for tuning. See [sealed evaluation receipt](../../docs/integration/evidence/sealed_evaluation.json) and [pre-access freeze](../../docs/integration/evidence/sealed_evaluation_freeze.json). To reproduce without overwriting receipts after generating data: `python -m scripts.final_sealed_evaluation --reproduce`.

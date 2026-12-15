@@ -1,4 +1,4 @@
-> Integrated flow: seeded generator and pre-fit split ? PostgreSQL SQL exports ? frozen median/Ridge/CatBoost ? API and Module3 evaluation. Final integration loads the actual small committed model; 425000 SQL/reference rows and100 real HTTP predictions passed. [Current evidence](integration/END_TO_END_VERIFICATION.md). Earlier audit passages below describe their original scope.
+> Integrated flow: seeded generator and pre-fit split → PostgreSQL SQL exports → frozen median/Ridge/CatBoost → API and Module 3 evaluation. Final integration loads the actual small committed model; 425,000 SQL/reference rows and 100 real HTTP predictions passed. [Current evidence](integration/END_TO_END_VERIFICATION.md). Earlier audit passages below describe their original scope.
 
 # Architecture and feature contract
 

@@ -15,3 +15,5 @@ Clean checkout/fresh environment: **PASS**. [Receipt](evidence/clean_checkout.js
 Closure reruns every121 accepted test plus four new scoring/alignment fixture tests. The earlier clean-checkout receipt covers121 accepted tests; the closure suite covers125. No actual sealed-label reads occur in tests. No additional clean-environment model recreation was needed.
 
 Closure execution stdout and warning: [closure_tests.log](evidence/closure_tests.log). No tests were removed, disabled or weakened.
+
+Post-closure release update (`scripts.final_sealed_evaluation --reproduce` + doc cleanup): `module_1_ml/tests` (7), `module_3_evaluation/tests` (10), and `tests/` (23, including the new `--reproduce` non-overwrite test) passed **40/40**, and non-database backend API/readiness tests passed **25/25** on Windows Python 3.10.11 (`module_2_backend` PostgreSQL fixture tests require a running PostgreSQL server, which was not present on the release host; the full 125-test PostgreSQL-backed suite remains recorded in `evidence/final_tests.xml`).

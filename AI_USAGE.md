@@ -1,4 +1,16 @@
-# Member 2 AI usage
+# AI usage
+
+## Member 1 (`RishiRaajhaA`) — data pipeline & ML module
+
+Tool: Antigravity coding agent (Gemini). The agent scaffolded `contracts/`, `module_1_ml/`, and `DATA.md` under Member 1's direction and ran the local verification suite.
+
+Actual mistakes caught and corrected during Member 1 development:
+
+1. **Mixed fractional-second ISO8601 CSV timestamps.** `pd.to_datetime(df["completion_timestamp"], utc=True)` inferred `%Y-%m-%d %H:%M:%S.%f%z` from early rows and crashed with `ValueError` on `data/sample_orders_1k.csv` when a `.00`-second timestamp appeared without microseconds. Fixed all timestamp parsing across `validate_data.py`, `split_data.py`, and `preprocess.py` to pass `format="ISO8601"`, and verified against the 1k sample CSV and 25k festival dataset.
+2. **Last-20 window ordering mismatch.** The initial reference implementation of `rider_avg_last_20` kept completed orders in a completion-time FIFO deque instead of sorting eligible completed orders (`completion_timestamp < prediction_timestamp`) by `(order_timestamp DESC, order_id DESC)`. Replaced it with a size-20 min-heap keyed on `(order_timestamp, order_id)` and added `test_rider_avg_last_20_sorts_by_order_timestamp_desc_order_id_desc` to lock the behavior.
+3. **Timezone and cold-start null alignment.** Initial drafts used UTC calendar hours and pre-filled missing historical averages with training medians inside feature generation. Aligned `add_order_features()` to convert UTC timestamps to `Asia/Kolkata` for calendar features and kept unavailable historical averages as `NaN`/`NULL` so imputation stays exclusively inside train-fitted preprocessing.
+
+## Member 2 (`Karthikeya Gutta`) — backend & PostgreSQL module
 
 OpenAI Codex implemented and executed the backend under the user's direction. No subagents were used. All verification below was automated/agent-executed; no human review is claimed. Member 1's feature-contract approval was explicitly relayed by the user.
 

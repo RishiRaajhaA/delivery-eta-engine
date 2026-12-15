@@ -1,4 +1,4 @@
-> Final integration update: the original rounding incompatibility and absent model described below have been resolved. Authoritative SQL features, a user-approved recreated frozen model, 425000 reference comparisons and 100 real API predictions are verified in [current compatibility](integration/COMPATIBILITY_MATRIX.md). Real-history plans include 500000 original orders plus25000 festival inputs. Earlier audit statements retain their historical scope.
+> Final integration update: the original rounding incompatibility and absent model described below have been resolved. Authoritative SQL features, a user-approved recreated frozen model, 425,000 reference comparisons and 100 real API predictions are verified in [current compatibility](integration/COMPATIBILITY_MATRIX.md). Real-history plans include 500,000 original orders plus 25,000 festival inputs. Earlier audit statements retain their historical scope.
 
 # PostgreSQL design and query evidence
 

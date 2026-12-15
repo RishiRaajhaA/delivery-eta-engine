@@ -1,6 +1,8 @@
 """Authorized, one-shot scoring of existing frozen predictions; never fits a model.
 
 Run --freeze first, commit its receipt, then --evaluate. Labels stay local/ignored.
+Judges can run --reproduce on a fresh clone to verify the committed score without
+overwriting original evaluation receipts.
 Neither mode changes model artifacts, feature inputs or predictions.csv.
 """
 import argparse
@@ -122,7 +124,10 @@ def freeze():
 
 def evaluate():
     if RESULT.exists():
-        raise RuntimeError('Final sealed evaluation already completed; will not repeat')
+        raise RuntimeError(
+            'Final sealed evaluation already completed; run --reproduce to verify the score '
+            'without overwriting original receipts.'
+        )
     receipt = json.loads(FREEZE.read_text())
     # Require the pre-access freeze to be committed before any label deserialization.
     committed = subprocess.check_output(['git', 'show', 'HEAD:' + FREEZE.as_posix()])
@@ -153,10 +158,95 @@ def evaluate():
     print(json.dumps({key: result[key] for key in ['sample_count', 'baseline_mae_min', 'catboost_mae_min', 'improvement_over_baseline_pct', 'model_version']}, indent=2))
 
 
+def reproduce(labels_path: Path = LABELS, output_path: Path | None = None) -> dict:
+    """Re-score committed predictions.csv against local sealed labels without modifying receipts."""
+    if not FREEZE.exists() or not RESULT.exists():
+        raise RuntimeError('Original freeze and evaluation receipts must exist before reproducing.')
+
+    receipt = json.loads(FREEZE.read_text(encoding='utf-8'))
+    committed_result = json.loads(RESULT.read_text(encoding='utf-8'))
+
+    freeze_artifact = json.loads(Path('artifacts/freeze.json').read_text(encoding='utf-8'))
+    for name, digest in freeze_artifact['artifact_sha256'].items():
+        if sha256(Path('artifacts') / name) != digest:
+            raise ValueError(f'Frozen artifact differs from freeze.json: {name}')
+
+    for name in ('predictions.csv', 'contracts/split_manifest.json'):
+        expected_digest = receipt['sha256'].get(name)
+        if expected_digest and sha256(name) != expected_digest:
+            raise ValueError(f'Frozen file changed: {name}')
+
+    if sha256('predictions.csv') != committed_result['prediction_sha256']:
+        raise ValueError('predictions.csv differs from committed evaluation receipt')
+
+    baseline = joblib.load('artifacts/baseline.joblib')
+    baseline_median = float(receipt['baseline_training_median_min'])
+    if baseline.median_delivery_min_ != baseline_median:
+        raise ValueError('Frozen baseline median differs from freeze receipt')
+
+    predictions = pd.read_csv('predictions.csv')
+    manifest = json.loads(Path('contracts/split_manifest.json').read_text(encoding='utf-8'))['splits']['test_sealed']
+    inputs_path = Path('data/processed/test_inputs.parquet')
+    inputs = pd.read_parquet(inputs_path) if inputs_path.exists() else predictions[['order_id']]
+    validate_predictions(predictions, inputs, manifest)
+
+    labels_file = Path(labels_path)
+    if not labels_file.exists():
+        raise FileNotFoundError(
+            f'Sealed labels file not found at {labels_file}. '
+            'Generate/split data first using the same seed and split script.'
+        )
+    expected_labels_digest = (
+        receipt['sha256'].get('data/processed/test_labels_sealed.parquet')
+        or receipt['sha256'].get('data\\processed\\test_labels_sealed.parquet')
+    )
+    labels_digest_matches = (
+        bool(expected_labels_digest)
+        and labels_file.resolve() == LABELS.resolve()
+        and sha256(labels_file) == expected_labels_digest
+    )
+
+    labels = pd.read_parquet(labels_file, columns=['order_id', 'actual_delivery_time_min'])
+    reproduced = score_aligned(predictions, labels, baseline_median)
+
+    matches = all(
+        np.isclose(reproduced[k], committed_result[k], atol=1e-9, rtol=0.0)
+        for k in ('baseline_mae_min', 'catboost_mae_min', 'improvement_over_baseline_pct')
+    ) and reproduced['sample_count'] == committed_result['sample_count']
+    if not matches:
+        raise ValueError('Reproduced score does not match committed sealed_evaluation.json receipt')
+
+    summary = {
+        **reproduced,
+        'model_version': committed_result['model_version'],
+        'prediction_sha256': committed_result['prediction_sha256'],
+        'freeze_sha256': sha256(FREEZE),
+        'labels_sha256_matches_freeze': labels_digest_matches,
+        'matches_committed_receipt': True,
+        'receipts_modified': False,
+    }
+    if output_path is not None:
+        out = Path(output_path)
+        if out.resolve() in (FREEZE.resolve(), RESULT.resolve()):
+            raise ValueError('Refusing to overwrite original freeze or evaluation receipts.')
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(summary, indent=2), encoding='utf-8')
+    print(json.dumps(summary, indent=2))
+    return summary
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--freeze', action='store_true')
     group.add_argument('--evaluate', action='store_true')
+    group.add_argument('--reproduce', action='store_true', help='Re-score committed predictions without modifying receipts.')
+    parser.add_argument('--labels', type=Path, default=LABELS, help='Sealed labels parquet path for --reproduce.')
+    parser.add_argument('--output', type=Path, default=None, help='Optional output JSON path for --reproduce.')
     arguments = parser.parse_args()
-    freeze() if arguments.freeze else evaluate()
+    if arguments.freeze:
+        freeze()
+    elif arguments.evaluate:
+        evaluate()
+    else:
+        reproduce(labels_path=arguments.labels, output_path=arguments.output)

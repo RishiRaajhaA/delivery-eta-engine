@@ -2,20 +2,34 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from module_3_evaluation.metrics import SELECTED_MODEL
 
 
-def render_evaluation_report(payload: dict) -> str:
+def render_evaluation_report(payload: dict, evidence_prefix: str = "../../docs/integration/evidence") -> str:
     validation = payload["validation"]
     selected = validation["models"][SELECTED_MODEL]
     baseline = validation["models"]["median_baseline"]
     gain = validation["improvement_vs_baseline"][SELECTED_MODEL]
+    sealed_receipt_path = Path("docs/integration/evidence/sealed_evaluation.json")
+    receipt = None
+    if sealed_receipt_path.exists():
+        candidate = json.loads(sealed_receipt_path.read_text(encoding="utf-8"))
+        if payload.get("model_version") == candidate.get("model_version"):
+            receipt = candidate
+    sealed_note = (
+        "This validation/festival report did not open sealed test labels; the separately authorized final held-out score is recorded below."
+        if receipt is not None
+        else "The sealed test labels were not opened."
+    )
     lines = [
         "# Evaluation report",
         "",
         f"Frozen model `{payload['model_version']}` / `{payload['selected_model']}`. "
         "Scores below are recomputed from the Member 1 handover files. "
-        "The sealed test labels were not opened.",
+        + sealed_note,
         "",
         "## Metric definitions",
         "",
@@ -64,6 +78,21 @@ def render_evaluation_report(payload: dict) -> str:
         "and JSON summaries land in `module_3_evaluation/reports/`.",
         "",
     ]
+    if receipt is not None:
+        lines.extend([
+            "## Final sealed-test evaluation",
+            "",
+            (
+                f"Final authorized held-out score: {receipt['sample_count']:,} orders, "
+                f"baseline MAE {receipt['baseline_mae_min']:.4f} minutes (`{receipt['baseline_mae_min']:.10f}`), "
+                f"CatBoost MAE {receipt['catboost_mae_min']:.4f} minutes (`{receipt['catboost_mae_min']:.10f}`), "
+                f"improvement {receipt['improvement_over_baseline_pct']:.2f}% (`{receipt['improvement_over_baseline_pct']:.8f}%`). "
+                "Model/predictions remain unchanged; labels were opened only by the separate guarded evaluator after a committed freeze, never for tuning. "
+                f"See [sealed evaluation receipt]({evidence_prefix}/sealed_evaluation.json) and [pre-access freeze]({evidence_prefix}/sealed_evaluation_freeze.json). "
+                "To reproduce without overwriting receipts after generating data: `python -m scripts.final_sealed_evaluation --reproduce`."
+            ),
+            "",
+        ])
     return "\n".join(lines).rstrip() + "\n"
 
 
