@@ -1,0 +1,749 @@
+{
+  "validation": {
+    "dataset": "validation",
+    "model": "catboost_tuned",
+    "overall": {
+      "mae": 3.0012,
+      "rmse": 4.0727,
+      "mean_residual": -0.2337,
+      "p90_abs_error": 6.033,
+      "underprediction_rate": 0.5034
+    },
+    "slices": [
+      {
+        "column": "traffic_level",
+        "label": "Traffic",
+        "rows": [
+          {
+            "level": "Low",
+            "n": 18176,
+            "mae": 2.9777,
+            "rmse": 4.0385,
+            "mean_residual": -0.2077,
+            "p90_abs_error": 5.981,
+            "underprediction_rate": 0.5017
+          },
+          {
+            "level": "Medium",
+            "n": 27323,
+            "mae": 2.9721,
+            "rmse": 4.0153,
+            "mean_residual": -0.2626,
+            "p90_abs_error": 5.9726,
+            "underprediction_rate": 0.5077
+          },
+          {
+            "level": "High",
+            "n": 21654,
+            "mae": 3.0209,
+            "rmse": 4.1083,
+            "mean_residual": -0.2159,
+            "p90_abs_error": 6.076,
+            "underprediction_rate": 0.4993
+          },
+          {
+            "level": "Severe",
+            "n": 7847,
+            "mae": 3.1024,
+            "rmse": 4.248,
+            "mean_residual": -0.2429,
+            "p90_abs_error": 6.2464,
+            "underprediction_rate": 0.5039
+          }
+        ]
+      },
+      {
+        "column": "weather",
+        "label": "Weather",
+        "rows": [
+          {
+            "level": "Sunny",
+            "n": 35056,
+            "mae": 2.9994,
+            "rmse": 4.0667,
+            "mean_residual": -0.2156,
+            "p90_abs_error": 6.0225,
+            "underprediction_rate": 0.5003
+          },
+          {
+            "level": "Cloudy",
+            "n": 17401,
+            "mae": 2.9634,
+            "rmse": 4.0406,
+            "mean_residual": -0.2728,
+            "p90_abs_error": 5.976,
+            "underprediction_rate": 0.508
+          },
+          {
+            "level": "Rainy",
+            "n": 19482,
+            "mae": 2.9946,
+            "rmse": 4.0164,
+            "mean_residual": -0.2015,
+            "p90_abs_error": 6.0389,
+            "underprediction_rate": 0.5026
+          },
+          {
+            "level": "Stormy",
+            "n": 3061,
+            "mae": 3.2787,
+            "rmse": 4.6395,
+            "mean_residual": -0.4246,
+            "p90_abs_error": 6.539,
+            "underprediction_rate": 0.5181
+          }
+        ]
+      },
+      {
+        "column": "festival_flag",
+        "label": "Festival flag on this file",
+        "rows": [
+          {
+            "level": "Festival",
+            "n": 2784,
+            "mae": 3.1448,
+            "rmse": 4.2729,
+            "mean_residual": -0.2754,
+            "p90_abs_error": 6.2356,
+            "underprediction_rate": 0.5025
+          },
+          {
+            "level": "Ordinary day",
+            "n": 72216,
+            "mae": 2.9957,
+            "rmse": 4.0648,
+            "mean_residual": -0.2321,
+            "p90_abs_error": 6.026,
+            "underprediction_rate": 0.5034
+          }
+        ]
+      },
+      {
+        "column": "peak_period",
+        "label": "Peak period",
+        "rows": [
+          {
+            "level": "Off-peak",
+            "n": 35209,
+            "mae": 2.9808,
+            "rmse": 4.0477,
+            "mean_residual": -0.2516,
+            "p90_abs_error": 5.962,
+            "underprediction_rate": 0.5044
+          },
+          {
+            "level": "Peak",
+            "n": 39791,
+            "mae": 3.0192,
+            "rmse": 4.0948,
+            "mean_residual": -0.218,
+            "p90_abs_error": 6.103,
+            "underprediction_rate": 0.5025
+          }
+        ]
+      },
+      {
+        "column": "week_part",
+        "label": "Week part",
+        "rows": [
+          {
+            "level": "Weekday",
+            "n": 53853,
+            "mae": 2.9894,
+            "rmse": 4.0561,
+            "mean_residual": -0.2297,
+            "p90_abs_error": 6.025,
+            "underprediction_rate": 0.5045
+          },
+          {
+            "level": "Weekend",
+            "n": 21147,
+            "mae": 3.0313,
+            "rmse": 4.1147,
+            "mean_residual": -0.2441,
+            "p90_abs_error": 6.0558,
+            "underprediction_rate": 0.5007
+          }
+        ]
+      },
+      {
+        "column": "vehicle_type",
+        "label": "Vehicle",
+        "rows": [
+          {
+            "level": "Bicycle",
+            "n": 16496,
+            "mae": 3.2257,
+            "rmse": 4.4838,
+            "mean_residual": -0.3647,
+            "p90_abs_error": 6.505,
+            "underprediction_rate": 0.5161
+          },
+          {
+            "level": "Motorcycle",
+            "n": 25763,
+            "mae": 2.9661,
+            "rmse": 4.002,
+            "mean_residual": -0.193,
+            "p90_abs_error": 5.9526,
+            "underprediction_rate": 0.4984
+          },
+          {
+            "level": "Scooter",
+            "n": 32741,
+            "mae": 2.9158,
+            "rmse": 3.907,
+            "mean_residual": -0.1998,
+            "p90_abs_error": 5.878,
+            "underprediction_rate": 0.5009
+          }
+        ]
+      },
+      {
+        "column": "city_zone",
+        "label": "City zone",
+        "rows": [
+          {
+            "level": "SemiUrban",
+            "n": 12997,
+            "mae": 3.1379,
+            "rmse": 4.3356,
+            "mean_residual": -0.3875,
+            "p90_abs_error": 6.2334,
+            "underprediction_rate": 0.5217
+          },
+          {
+            "level": "Suburban",
+            "n": 23349,
+            "mae": 2.9831,
+            "rmse": 4.0225,
+            "mean_residual": -0.15,
+            "p90_abs_error": 6.0712,
+            "underprediction_rate": 0.4958
+          },
+          {
+            "level": "Urban",
+            "n": 38654,
+            "mae": 2.9662,
+            "rmse": 4.0112,
+            "mean_residual": -0.2326,
+            "p90_abs_error": 5.939,
+            "underprediction_rate": 0.5018
+          }
+        ]
+      },
+      {
+        "column": "distance_band",
+        "label": "Distance band",
+        "rows": [
+          {
+            "level": "0-2km",
+            "n": 22810,
+            "mae": 2.9009,
+            "rmse": 3.9419,
+            "mean_residual": -0.2745,
+            "p90_abs_error": 5.7661,
+            "underprediction_rate": 0.4999
+          },
+          {
+            "level": "2-5km",
+            "n": 32176,
+            "mae": 2.9705,
+            "rmse": 3.9818,
+            "mean_residual": -0.1785,
+            "p90_abs_error": 6.0085,
+            "underprediction_rate": 0.5015
+          },
+          {
+            "level": "5-10km",
+            "n": 15917,
+            "mae": 3.0518,
+            "rmse": 4.1065,
+            "mean_residual": -0.2351,
+            "p90_abs_error": 6.1584,
+            "underprediction_rate": 0.5103
+          },
+          {
+            "level": "10km+",
+            "n": 4097,
+            "mae": 3.6044,
+            "rmse": 5.2057,
+            "mean_residual": -0.4348,
+            "p90_abs_error": 7.387,
+            "underprediction_rate": 0.5113
+          }
+        ]
+      },
+      {
+        "column": "active_orders_band",
+        "label": "Active orders already on the rider",
+        "rows": [
+          {
+            "level": "0",
+            "n": 33076,
+            "mae": 2.9688,
+            "rmse": 4.0434,
+            "mean_residual": -0.25,
+            "p90_abs_error": 5.9325,
+            "underprediction_rate": 0.5029
+          },
+          {
+            "level": "1",
+            "n": 24862,
+            "mae": 2.9938,
+            "rmse": 3.998,
+            "mean_residual": -0.1739,
+            "p90_abs_error": 6.035,
+            "underprediction_rate": 0.4995
+          },
+          {
+            "level": "2",
+            "n": 11462,
+            "mae": 3.0466,
+            "rmse": 4.1936,
+            "mean_residual": -0.2765,
+            "p90_abs_error": 6.1617,
+            "underprediction_rate": 0.5095
+          },
+          {
+            "level": "3+",
+            "n": 5600,
+            "mae": 3.1324,
+            "rmse": 4.3155,
+            "mean_residual": -0.3162,
+            "p90_abs_error": 6.3906,
+            "underprediction_rate": 0.5114
+          }
+        ]
+      },
+      {
+        "column": "rider_history",
+        "label": "Rider history",
+        "rows": [
+          {
+            "level": "Has completed orders",
+            "n": 75000,
+            "mae": 3.0012,
+            "rmse": 4.0727,
+            "mean_residual": -0.2337,
+            "p90_abs_error": 6.033,
+            "underprediction_rate": 0.5034
+          }
+        ]
+      }
+    ],
+    "unreliable_conditions": [
+      {
+        "dataset": "validation",
+        "condition": "Distance band",
+        "level": "10km+",
+        "n": 4097,
+        "mae": 3.6044,
+        "p90_abs_error": 7.387,
+        "mean_residual": -0.4348,
+        "underprediction_rate": 0.5113,
+        "reasons": [
+          "MAE 3.60 min is at least 15% higher than the dataset MAE 3.00 min"
+        ]
+      }
+    ]
+  },
+  "festival": {
+    "dataset": "festival_shift",
+    "model": "catboost_tuned",
+    "overall": {
+      "mae": 4.4265,
+      "rmse": 6.5962,
+      "mean_residual": -3.1557,
+      "p90_abs_error": 8.9491,
+      "underprediction_rate": 0.7348
+    },
+    "slices": [
+      {
+        "column": "traffic_level",
+        "label": "Traffic",
+        "rows": [
+          {
+            "level": "Low",
+            "n": 1406,
+            "mae": 4.0728,
+            "rmse": 5.7807,
+            "mean_residual": -2.6849,
+            "p90_abs_error": 8.1695,
+            "underprediction_rate": 0.7134
+          },
+          {
+            "level": "Medium",
+            "n": 5634,
+            "mae": 4.0541,
+            "rmse": 5.6972,
+            "mean_residual": -2.6455,
+            "p90_abs_error": 8.2815,
+            "underprediction_rate": 0.71
+          },
+          {
+            "level": "High",
+            "n": 9466,
+            "mae": 4.4455,
+            "rmse": 6.5867,
+            "mean_residual": -3.1963,
+            "p90_abs_error": 9.004,
+            "underprediction_rate": 0.7386
+          },
+          {
+            "level": "Severe",
+            "n": 8494,
+            "mae": 4.7109,
+            "rmse": 7.2562,
+            "mean_residual": -3.5267,
+            "p90_abs_error": 9.48,
+            "underprediction_rate": 0.7506
+          }
+        ]
+      },
+      {
+        "column": "weather",
+        "label": "Weather",
+        "rows": [
+          {
+            "level": "Sunny",
+            "n": 13790,
+            "mae": 4.2435,
+            "rmse": 6.0968,
+            "mean_residual": -2.8976,
+            "p90_abs_error": 8.6533,
+            "underprediction_rate": 0.7256
+          },
+          {
+            "level": "Cloudy",
+            "n": 5319,
+            "mae": 4.3837,
+            "rmse": 6.1171,
+            "mean_residual": -3.1943,
+            "p90_abs_error": 8.9564,
+            "underprediction_rate": 0.7449
+          },
+          {
+            "level": "Rainy",
+            "n": 5649,
+            "mae": 4.8154,
+            "rmse": 7.7612,
+            "mean_residual": -3.6291,
+            "p90_abs_error": 9.6312,
+            "underprediction_rate": 0.7438
+          },
+          {
+            "level": "Stormy",
+            "n": 242,
+            "mae": 6.7163,
+            "rmse": 12.1751,
+            "mean_residual": -5.9575,
+            "p90_abs_error": 11.9864,
+            "underprediction_rate": 0.8306
+          }
+        ]
+      },
+      {
+        "column": "festival_flag",
+        "label": "Festival flag on this file",
+        "rows": [
+          {
+            "level": "Festival",
+            "n": 25000,
+            "mae": 4.4265,
+            "rmse": 6.5962,
+            "mean_residual": -3.1557,
+            "p90_abs_error": 8.9491,
+            "underprediction_rate": 0.7348
+          }
+        ]
+      },
+      {
+        "column": "peak_period",
+        "label": "Peak period",
+        "rows": [
+          {
+            "level": "Off-peak",
+            "n": 11788,
+            "mae": 4.3348,
+            "rmse": 6.3808,
+            "mean_residual": -3.0295,
+            "p90_abs_error": 8.8435,
+            "underprediction_rate": 0.7269
+          },
+          {
+            "level": "Peak",
+            "n": 13212,
+            "mae": 4.5083,
+            "rmse": 6.7827,
+            "mean_residual": -3.2683,
+            "p90_abs_error": 9.031,
+            "underprediction_rate": 0.7419
+          }
+        ]
+      },
+      {
+        "column": "week_part",
+        "label": "Week part",
+        "rows": [
+          {
+            "level": "Weekday",
+            "n": 18201,
+            "mae": 4.4162,
+            "rmse": 6.6255,
+            "mean_residual": -3.1464,
+            "p90_abs_error": 8.887,
+            "underprediction_rate": 0.734
+          },
+          {
+            "level": "Weekend",
+            "n": 6799,
+            "mae": 4.4542,
+            "rmse": 6.5174,
+            "mean_residual": -3.1803,
+            "p90_abs_error": 9.1384,
+            "underprediction_rate": 0.737
+          }
+        ]
+      },
+      {
+        "column": "vehicle_type",
+        "label": "Vehicle",
+        "rows": [
+          {
+            "level": "Bicycle",
+            "n": 5192,
+            "mae": 6.5426,
+            "rmse": 9.9551,
+            "mean_residual": -5.9247,
+            "p90_abs_error": 12.9777,
+            "underprediction_rate": 0.8502
+          },
+          {
+            "level": "Motorcycle",
+            "n": 8475,
+            "mae": 3.7523,
+            "rmse": 5.1984,
+            "mean_residual": -2.1454,
+            "p90_abs_error": 7.6034,
+            "underprediction_rate": 0.6805
+          },
+          {
+            "level": "Scooter",
+            "n": 11333,
+            "mae": 3.9613,
+            "rmse": 5.511,
+            "mean_residual": -2.6426,
+            "p90_abs_error": 7.9562,
+            "underprediction_rate": 0.7227
+          }
+        ]
+      },
+      {
+        "column": "city_zone",
+        "label": "City zone",
+        "rows": [
+          {
+            "level": "SemiUrban",
+            "n": 5014,
+            "mae": 5.3492,
+            "rmse": 8.6839,
+            "mean_residual": -4.3025,
+            "p90_abs_error": 10.7396,
+            "underprediction_rate": 0.7726
+          },
+          {
+            "level": "Suburban",
+            "n": 8253,
+            "mae": 4.4929,
+            "rmse": 6.5647,
+            "mean_residual": -3.263,
+            "p90_abs_error": 9.102,
+            "underprediction_rate": 0.7457
+          },
+          {
+            "level": "Urban",
+            "n": 11733,
+            "mae": 3.9855,
+            "rmse": 5.4927,
+            "mean_residual": -2.5901,
+            "p90_abs_error": 8.1704,
+            "underprediction_rate": 0.7111
+          }
+        ]
+      },
+      {
+        "column": "distance_band",
+        "label": "Distance band",
+        "rows": [
+          {
+            "level": "0-2km",
+            "n": 7272,
+            "mae": 3.5927,
+            "rmse": 4.9678,
+            "mean_residual": -1.9274,
+            "p90_abs_error": 7.1994,
+            "underprediction_rate": 0.663
+          },
+          {
+            "level": "2-5km",
+            "n": 10699,
+            "mae": 3.9987,
+            "rmse": 5.553,
+            "mean_residual": -2.7174,
+            "p90_abs_error": 8.149,
+            "underprediction_rate": 0.7302
+          },
+          {
+            "level": "5-10km",
+            "n": 5602,
+            "mae": 5.1149,
+            "rmse": 6.8425,
+            "mean_residual": -4.1986,
+            "p90_abs_error": 10.6838,
+            "underprediction_rate": 0.8015
+          },
+          {
+            "level": "10km+",
+            "n": 1427,
+            "mae": 9.1807,
+            "rmse": 14.8834,
+            "mean_residual": -8.606,
+            "p90_abs_error": 19.7698,
+            "underprediction_rate": 0.8746
+          }
+        ]
+      },
+      {
+        "column": "active_orders_band",
+        "label": "Active orders already on the rider",
+        "rows": [
+          {
+            "level": "0",
+            "n": 4484,
+            "mae": 4.3361,
+            "rmse": 6.4951,
+            "mean_residual": -3.0593,
+            "p90_abs_error": 8.8114,
+            "underprediction_rate": 0.7357
+          },
+          {
+            "level": "1",
+            "n": 7389,
+            "mae": 4.366,
+            "rmse": 6.2915,
+            "mean_residual": -3.1054,
+            "p90_abs_error": 8.8348,
+            "underprediction_rate": 0.7343
+          },
+          {
+            "level": "2",
+            "n": 6350,
+            "mae": 4.4338,
+            "rmse": 6.567,
+            "mean_residual": -3.1482,
+            "p90_abs_error": 9.0623,
+            "underprediction_rate": 0.7332
+          },
+          {
+            "level": "3+",
+            "n": 6777,
+            "mae": 4.5456,
+            "rmse": 7.002,
+            "mean_residual": -3.2811,
+            "p90_abs_error": 9.086,
+            "underprediction_rate": 0.7363
+          }
+        ]
+      },
+      {
+        "column": "rider_history",
+        "label": "Rider history",
+        "rows": [
+          {
+            "level": "Has completed orders",
+            "n": 25000,
+            "mae": 4.4265,
+            "rmse": 6.5962,
+            "mean_residual": -3.1557,
+            "p90_abs_error": 8.9491,
+            "underprediction_rate": 0.7348
+          }
+        ]
+      }
+    ],
+    "unreliable_conditions": [
+      {
+        "dataset": "festival_shift",
+        "condition": "Distance band",
+        "level": "10km+",
+        "n": 1427,
+        "mae": 9.1807,
+        "p90_abs_error": 19.7698,
+        "mean_residual": -8.606,
+        "underprediction_rate": 0.8746,
+        "reasons": [
+          "MAE 9.18 min is at least 15% higher than the dataset MAE 4.43 min",
+          "P90 absolute error 19.77 min is at least 25% higher than the dataset P90",
+          "Under-prediction is at least 8 percentage points more common than on the full dataset"
+        ]
+      },
+      {
+        "dataset": "festival_shift",
+        "condition": "Weather",
+        "level": "Stormy",
+        "n": 242,
+        "mae": 6.7163,
+        "p90_abs_error": 11.9864,
+        "mean_residual": -5.9575,
+        "underprediction_rate": 0.8306,
+        "reasons": [
+          "MAE 6.72 min is at least 15% higher than the dataset MAE 4.43 min",
+          "P90 absolute error 11.99 min is at least 25% higher than the dataset P90",
+          "Under-prediction is at least 8 percentage points more common than on the full dataset"
+        ]
+      },
+      {
+        "dataset": "festival_shift",
+        "condition": "Vehicle",
+        "level": "Bicycle",
+        "n": 5192,
+        "mae": 6.5426,
+        "p90_abs_error": 12.9777,
+        "mean_residual": -5.9247,
+        "underprediction_rate": 0.8502,
+        "reasons": [
+          "MAE 6.54 min is at least 15% higher than the dataset MAE 4.43 min",
+          "P90 absolute error 12.98 min is at least 25% higher than the dataset P90",
+          "Under-prediction is at least 8 percentage points more common than on the full dataset"
+        ]
+      },
+      {
+        "dataset": "festival_shift",
+        "condition": "City zone",
+        "level": "SemiUrban",
+        "n": 5014,
+        "mae": 5.3492,
+        "p90_abs_error": 10.7396,
+        "mean_residual": -4.3025,
+        "underprediction_rate": 0.7726,
+        "reasons": [
+          "MAE 5.35 min is at least 15% higher than the dataset MAE 4.43 min"
+        ]
+      },
+      {
+        "dataset": "festival_shift",
+        "condition": "Distance band",
+        "level": "5-10km",
+        "n": 5602,
+        "mae": 5.1149,
+        "p90_abs_error": 10.6838,
+        "mean_residual": -4.1986,
+        "underprediction_rate": 0.8015,
+        "reasons": [
+          "MAE 5.11 min is at least 15% higher than the dataset MAE 4.43 min"
+        ]
+      }
+    ]
+  }
+}
