@@ -1,0 +1,6 @@
+# Hash-bound artifacts/contracts must retain exact bytes on every platform.
+*.json -text
+*.csv -text
+*.cbm binary
+*.joblib binary
+*.png binary
