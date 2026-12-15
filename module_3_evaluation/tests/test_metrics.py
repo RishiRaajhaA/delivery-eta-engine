@@ -9,12 +9,22 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from module_3_evaluation.explainability import summarize_shap_matrix
+from module_3_evaluation.explainability import (
+    explain_validation_sample,
+    permutation_importance_mae,
+    summarize_shap_matrix,
+)
 from module_3_evaluation.metrics import (
     evaluate_prediction_frame,
     improvement_over_baseline,
     load_predictions,
     regression_metrics,
+)
+from module_3_evaluation.residual_analysis import (
+    residual_frame,
+    summarize_residuals,
+    write_comparison_and_residual_plots,
+    write_importance_plot,
 )
 from module_3_evaluation.robustness import (
     attach_operating_columns,
@@ -157,6 +167,88 @@ def test_run_evaluation_writes_reports_without_model_binary(tmp_path: Path) -> N
     assert "sealed test" in (docs / "evaluation.md").read_text(encoding="utf-8").lower()
     saved = json.loads((output / "metrics.json").read_text(encoding="utf-8"))
     assert saved["validation"]["models"]["catboost_tuned"]["mae"] == payload["validation"]["models"]["catboost_tuned"]["mae"]
+
+
+def test_regression_metrics_rejects_invalid_inputs() -> None:
+    with pytest.raises(ValueError, match="shapes differ"):
+        regression_metrics(np.array([1.0, 2.0]), np.array([1.0]))
+    with pytest.raises(ValueError, match="empty"):
+        regression_metrics(np.array([]), np.array([]))
+    with pytest.raises(ValueError, match="finite"):
+        regression_metrics(np.array([1.0, np.nan]), np.array([1.0, 1.0]))
+
+
+def test_residual_summary_and_plots(tmp_path: Path) -> None:
+    frame = _prediction_frame()
+    detailed = residual_frame(frame)
+    assert list(detailed["residual_min"]) == [1.0, 8.0, 10.0, -1.0]
+    summary = summarize_residuals(frame)
+    assert summary["mean_residual"] == 4.5
+    assert summary["median_residual"] == 4.5
+    assert summary["share_underpredicted"] == 0.25
+
+    val_summary = evaluate_prediction_frame(frame, "validation")
+    plots_dir = tmp_path / "plots"
+    written = write_comparison_and_residual_plots(frame, frame, val_summary, val_summary, plots_dir)
+    assert "mae_comparison.png" in written
+    assert "residual_hist_festival.png" in written
+    for name in written:
+        assert (plots_dir / name).stat().st_size > 0
+
+    imp_plot = write_importance_plot(
+        [{"feature": "distance_km", "mean_abs_shap": 5.0}, {"feature": "weather", "mean_abs_shap": 1.2}],
+        "mean_abs_shap",
+        "Test importance",
+        "imp.png",
+        plots_dir,
+    )
+    assert imp_plot == "imp.png"
+    assert (plots_dir / "imp.png").stat().st_size > 0
+
+
+def test_permutation_importance_and_catboost_treeshap() -> None:
+    from module_1_ml.data.generate_data import generate_orders
+    from module_1_ml.features.preprocess import ALL_MODEL_FEATURES, add_order_features, compute_historical_features_leakage_free
+    from module_1_ml.models.catboost_model import CatBoostDeliveryModel
+
+    features = pd.DataFrame({
+        "signal": [1.0, 2.0, 3.0, 4.0, 5.0, 6.0],
+        "noise": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+    })
+    actual = np.array([10.0, 20.0, 30.0, 40.0, 50.0, 60.0])
+    perm = permutation_importance_mae(
+        lambda df: df["signal"].to_numpy() * 10.0,
+        features,
+        actual,
+        ["signal", "noise"],
+        n_repeats=3,
+        seed=7,
+    )
+    assert perm[0]["feature"] == "signal"
+    assert perm[0]["mae_increase_min"] > 0.0
+    assert perm[1]["mae_increase_min"] == 0.0
+
+    raw = generate_orders(n_orders=120, seed=7)
+    feat_df = add_order_features(compute_historical_features_leakage_free(raw))
+    train_df = feat_df.iloc[:80].copy()
+    val_df = feat_df.iloc[80:].copy()
+    cb = CatBoostDeliveryModel(params={"depth": 3, "learning_rate": 0.15, "l2_leaf_reg": 3.0, "iterations": 25})
+    cb.fit(train_df, train_df["actual_delivery_time_min"].to_numpy())
+
+    explanation = explain_validation_sample(
+        cb,
+        val_df[["actual_delivery_time_min", *ALL_MODEL_FEATURES]].rename(
+            columns={"actual_delivery_time_min": "actual_min"}
+        ),
+        list(ALL_MODEL_FEATURES),
+        sample_size=20,
+        seed=42,
+        n_repeats=2,
+    )
+    assert explanation["computed"] is True
+    assert explanation["sample_size"] == 20
+    assert len(explanation["features"]) == len(ALL_MODEL_FEATURES)
+    assert len(explanation["permutation"]) == len(ALL_MODEL_FEATURES)
 
 
 def _prediction_frame() -> pd.DataFrame:
