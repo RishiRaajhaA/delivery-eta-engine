@@ -1,0 +1,2 @@
+# Unified integration environment; original pins retained in Git and docs/integration/historical-dependencies.
+-r ../requirements.txt

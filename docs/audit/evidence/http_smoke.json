@@ -1,0 +1,43 @@
+{
+  "/health": {
+    "http_status": 200,
+    "body": {
+      "status": "ready",
+      "database": "up",
+      "model_version": "temporary-plumbing-v1",
+      "temporary_predictor": true
+    }
+  },
+  "/version": {
+    "http_status": 200,
+    "body": {
+      "model_version": "temporary-plumbing-v1",
+      "git_commit_sha": "unknown",
+      "historical_feature_contract": "1.0"
+    }
+  },
+  "/docs": {
+    "http_status": 200
+  },
+  "/openapi.json": {
+    "http_status": 200
+  },
+  "valid_prediction": {
+    "http_status": 200,
+    "body": {
+      "predicted_delivery_time_min": 31.0,
+      "model_version": "temporary-plumbing-v1",
+      "status": "temporary_predictor"
+    },
+    "request_id_present": true
+  },
+  "too_large_id": {
+    "http_status": 422
+  },
+  "bool_measurement": {
+    "http_status": 422
+  },
+  "target_input": {
+    "http_status": 422
+  }
+}

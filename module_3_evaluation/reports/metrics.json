@@ -1,0 +1,115 @@
+{
+  "model_version": "v1.0.0-integration.1",
+  "selected_model": "catboost_tuned",
+  "validation": {
+    "dataset": "validation",
+    "n_rows": 75000,
+    "models": {
+      "median_baseline": {
+        "mae": 14.3375,
+        "rmse": 23.8036,
+        "mean_residual": -5.0237,
+        "p90_abs_error": 28.32,
+        "underprediction_rate": 0.5039
+      },
+      "linear_regression": {
+        "mae": 7.0576,
+        "rmse": 12.2735,
+        "mean_residual": -0.0199,
+        "p90_abs_error": 14.1391,
+        "underprediction_rate": 0.4748
+      },
+      "catboost_tuned": {
+        "mae": 3.0025,
+        "rmse": 4.0827,
+        "mean_residual": -0.1989,
+        "p90_abs_error": 6.044,
+        "underprediction_rate": 0.4996
+      }
+    },
+    "improvement_vs_baseline": {
+      "linear_regression": {
+        "mae_reduction_min": 7.2799,
+        "mae_reduction_pct": 50.78
+      },
+      "catboost_tuned": {
+        "mae_reduction_min": 11.335,
+        "mae_reduction_pct": 79.06
+      }
+    }
+  },
+  "festival": {
+    "dataset": "festival_shift",
+    "n_rows": 25000,
+    "models": {
+      "median_baseline": {
+        "mae": 25.2698,
+        "rmse": 38.85,
+        "mean_residual": -23.6833,
+        "p90_abs_error": 54.621,
+        "underprediction_rate": 0.8581
+      },
+      "linear_regression": {
+        "mae": 8.2466,
+        "rmse": 17.7451,
+        "mean_residual": -4.0456,
+        "p90_abs_error": 16.0112,
+        "underprediction_rate": 0.6101
+      },
+      "catboost_tuned": {
+        "mae": 4.6529,
+        "rmse": 6.8372,
+        "mean_residual": -3.5108,
+        "p90_abs_error": 9.414,
+        "underprediction_rate": 0.7566
+      }
+    },
+    "improvement_vs_baseline": {
+      "linear_regression": {
+        "mae_reduction_min": 17.0232,
+        "mae_reduction_pct": 67.37
+      },
+      "catboost_tuned": {
+        "mae_reduction_min": 20.6169,
+        "mae_reduction_pct": 81.59
+      }
+    }
+  },
+  "degradation": {
+    "median_baseline": {
+      "validation_mae": 14.3375,
+      "festival_mae": 25.2698,
+      "mae_increase_min": 10.9323,
+      "mae_increase_pct": 76.25
+    },
+    "linear_regression": {
+      "validation_mae": 7.0576,
+      "festival_mae": 8.2466,
+      "mae_increase_min": 1.189,
+      "mae_increase_pct": 16.85
+    },
+    "catboost_tuned": {
+      "validation_mae": 3.0025,
+      "festival_mae": 4.6529,
+      "mae_increase_min": 1.6504,
+      "mae_increase_pct": 54.97
+    }
+  },
+  "validation_residuals": {
+    "mean_residual": -0.1989,
+    "median_residual": 0.002,
+    "p90_abs_error": 6.044,
+    "share_underpredicted": 0.4996,
+    "share_abs_error_over_10": 0.0174
+  },
+  "provenance": {
+    "verified": true,
+    "model_version": "v1.0.0-integration.1",
+    "rows": 75000,
+    "artifact_sha256": {
+      "catboost_model.cbm": "916f80b095c00ee4dbea2ba102d60f69119b69f45f25e3349f7ac73fa0f20d4a",
+      "catboost_state.json": "2fc6f4a68114fd0e4b4b73ab34a9f7fd01a30052640c767c9df26341012dff56",
+      "model_metadata.json": "276cba213d2974c1c570e5457493b1a462ab0a7786902fbbce7dc53abdb05c09"
+    }
+  }
+}

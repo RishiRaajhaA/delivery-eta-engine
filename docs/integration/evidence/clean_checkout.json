@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "source_commit": "d33f04c05f8369c37e65ae682340d86a2762734a",
+  "checkout": "C:\\Users\\Karthikeya\\Downloads\\ValueHealth_Track-B\\delivery-eta-engine-clean",
+  "fresh_environment": true,
+  "fresh_dedicated_database": "delivery_eta_project_clean",
+  "command": "python -m scripts.run_project",
+  "wall_seconds": 106.57,
+  "sealed_labels_accessed": false,
+  "installation": "Fresh venv with root requirements.txt; see clean_install.log",
+  "scope": "Windows Python3.10.11; new database on existing PostgreSQL16.8 Docker service; no retraining",
+  "tests_passed": 121,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "warnings": 1,
+  "test_seconds": 18.78,
+  "metrics_identical": true,
+  "predictions_csv_bytes_identical": true,
+  "all_frozen_artifact_checksums_preserved": true
+}

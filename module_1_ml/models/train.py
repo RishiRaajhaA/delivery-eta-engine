@@ -56,6 +56,7 @@ def _build_eval_csv(
 def _prepare_splits_with_features(
     processed_dir: Path,
     sql_features_path: Path | None,
+    festival_sql_features_path: Path | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame | None, dict]:
     train_raw = pd.read_parquet(processed_dir / "train.parquet")
     val_raw = pd.read_parquet(processed_dir / "val.parquet")
@@ -74,9 +75,14 @@ def _prepare_splits_with_features(
         missing = req_cols - set(sql_df.columns)
         if missing:
             raise ValueError(f"SQL feature export missing required columns: {sorted(missing)}")
+        if sql_df['order_id'].isna().any() or sql_df['order_id'].duplicated().any():
+            raise ValueError("SQL feature export requires unique non-null order IDs")
+        expected_ids = set(train_raw.order_id) | set(val_raw.order_id)
+        if not expected_ids <= set(sql_df.order_id):
+            raise ValueError("SQL feature export does not cover all training/validation orders")
         hist_cols = list(req_cols)
-        train_feat = add_order_features(train_raw.merge(sql_df[hist_cols], on="order_id", how="left"))
-        val_feat = add_order_features(val_raw.merge(sql_df[hist_cols], on="order_id", how="left"))
+        train_feat = add_order_features(train_raw.merge(sql_df[hist_cols], on="order_id", how="left", validate="one_to_one"))
+        val_feat = add_order_features(val_raw.merge(sql_df[hist_cols], on="order_id", how="left", validate="one_to_one"))
         # Preserve NULL/NaN for unavailable historical averages (imputed model-side on train only);
         # zero-fill completed order count for cold-start riders.
         for part in (train_feat, val_feat):
@@ -91,6 +97,15 @@ def _prepare_splits_with_features(
 
     festival_feat = None
     if festival_raw is not None:
+        if sql_features_path is not None:
+            if festival_sql_features_path is None:
+                raise ValueError("SQL training requires matching festival SQL features")
+            festival_sql = pd.read_parquet(festival_sql_features_path) if festival_sql_features_path.suffix != '.csv' else pd.read_csv(festival_sql_features_path)
+            if festival_sql.order_id.duplicated().any() or set(festival_sql.order_id) != set(festival_raw.order_id):
+                raise ValueError("Festival SQL feature IDs differ")
+            hist_cols = ['order_id', 'rider_avg_last_20', 'rider_completed_order_count', 'zone_avg_prep_last_hour']
+            festival_feat = add_order_features(festival_raw.merge(festival_sql[hist_cols], on='order_id', validate='one_to_one'))
+            return train_feat, val_feat, festival_feat, cold_start
         hist_train_val = pd.concat([train_raw, val_raw], ignore_index=True)
         festival_feat = add_order_features(
             compute_historical_features_leakage_free(
@@ -110,6 +125,9 @@ def main() -> None:
     parser.add_argument("--handover-dir", type=Path, default=Path("evaluation_handover"))
     parser.add_argument("--sql-features-path", type=Path, default=None, help="Optional Member 2 SQL feature export.")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--festival-sql-features-path", type=Path)
+    parser.add_argument("--fixed-params", type=Path, help="Reuse the previously selected parameters; no new search")
+    parser.add_argument("--model-version", default=MODEL_VERSION)
     parser.add_argument(
         "--run-sealed-test",
         action="store_true",
@@ -117,12 +135,14 @@ def main() -> None:
     )
     parser.add_argument("--predictions-out", type=Path, default=Path("predictions.csv"))
     args = parser.parse_args()
+    if args.run_sealed_test:
+        parser.error("Training must not open sealed labels. Generate label-free predictions with scripts.predict_sealed after freezing.")
 
     args.artifact_dir.mkdir(parents=True, exist_ok=True)
     args.handover_dir.mkdir(parents=True, exist_ok=True)
 
     train_df, val_df, festival_df, cold_start = _prepare_splits_with_features(
-        args.processed_dir, args.sql_features_path
+        args.processed_dir, args.sql_features_path, args.festival_sql_features_path
     )
 
     y_train = train_df["actual_delivery_time_min"].to_numpy()
@@ -139,9 +159,15 @@ def main() -> None:
     val_lin_metrics = _evaluate_predictions(y_val, val_lin_pred)
 
     # 3. CatBoost Regressor (tuned on validation MAE)
-    catboost_model, trials = CatBoostDeliveryModel(random_seed=args.seed).tune_and_fit(
-        train_df, y_train, val_df, y_val
-    )
+    if args.fixed_params:
+        fixed_params = json.loads(args.fixed_params.read_text(encoding='utf-8'))
+        catboost_model = CatBoostDeliveryModel(params=fixed_params, random_seed=args.seed).fit(train_df, y_train, val_df, y_val)
+        trials = [{'params': fixed_params, 'mode': 'recreate_previous_selection_no_search',
+                   'best_iteration': int(catboost_model.model.get_best_iteration())}]
+    else:
+        catboost_model, trials = CatBoostDeliveryModel(random_seed=args.seed).tune_and_fit(
+            train_df, y_train, val_df, y_val
+        )
     val_cb_pred = catboost_model.predict(val_df)
     val_cb_metrics = _evaluate_predictions(y_val, val_cb_pred)
 
@@ -154,7 +180,7 @@ def main() -> None:
     )
 
     feature_defs = {
-        "model_version": MODEL_VERSION,
+        "model_version": args.model_version,
         "numeric_features": NUMERIC_FEATURES,
         "categorical_features": CATEGORICAL_FEATURES,
         "all_model_features": ALL_MODEL_FEATURES,
@@ -169,7 +195,7 @@ def main() -> None:
     }
 
     metadata = {
-        "model_version": MODEL_VERSION,
+        "model_version": args.model_version,
         "selected_model": "catboost_tuned",
         "seed": args.seed,
         "feature_source": str(args.sql_features_path) if args.sql_features_path else "python_leakage_free_reference",
@@ -204,60 +230,6 @@ def main() -> None:
         _build_eval_csv(festival_df, fest_base_pred, fest_lin_pred, fest_cb_pred).to_csv(
             args.handover_dir / "festival_predictions.csv", index=False
         )
-
-    # Optional one-shot sealed test evaluation after freeze
-    if args.run_sealed_test:
-        test_inputs = pd.read_parquet(args.processed_dir / "test_inputs.parquet")
-        test_labels = pd.read_parquet(args.processed_dir / "test_labels_sealed.parquet")
-
-        if args.sql_features_path is not None:
-            sql_df = (
-                pd.read_csv(args.sql_features_path)
-                if args.sql_features_path.suffix == ".csv"
-                else pd.read_parquet(args.sql_features_path)
-            )
-            hist_cols = ["order_id", "rider_avg_last_20", "rider_completed_order_count", "zone_avg_prep_last_hour"]
-            merged = test_inputs.merge(sql_df[hist_cols], on="order_id", how="left")
-            if merged["rider_completed_order_count"].notna().any():
-                merged["rider_completed_order_count"] = merged["rider_completed_order_count"].fillna(0).astype(np.int64)
-                test_feat = add_order_features(merged)
-            else:
-                train_raw = pd.read_parquet(args.processed_dir / "train.parquet")
-                val_raw = pd.read_parquet(args.processed_dir / "val.parquet")
-                hist_train_val = pd.concat([train_raw, val_raw], ignore_index=True)
-                test_feat = add_order_features(
-                    compute_historical_features_leakage_free(
-                        test_inputs, cold_start_stats=cold_start, history_df=hist_train_val
-                    )
-                )
-        else:
-            train_raw = pd.read_parquet(args.processed_dir / "train.parquet")
-            val_raw = pd.read_parquet(args.processed_dir / "val.parquet")
-            hist_train_val = pd.concat([train_raw, val_raw], ignore_index=True)
-            test_feat = add_order_features(
-                compute_historical_features_leakage_free(
-                    test_inputs,
-                    cold_start_stats=cold_start,
-                    history_df=hist_train_val,
-                )
-            )
-        test_base_pred = baseline.predict(test_feat)
-        test_lin_pred = linear.predict(test_feat)
-        test_cb_pred = catboost_model.predict(test_feat)
-
-        pred_df = pd.DataFrame({
-            "order_id": test_feat["order_id"].to_numpy(),
-            "predicted_delivery_time_min": np.round(test_cb_pred, 3),
-        })
-        pred_df.to_csv(args.predictions_out, index=False)
-
-        merged_test = test_feat.merge(test_labels, on="order_id", how="inner")
-        y_test = merged_test["actual_delivery_time_min"].to_numpy()
-        metadata["sealed_test_comparison"] = {
-            "median_baseline": _evaluate_predictions(y_test, test_base_pred),
-            "linear_regression": _evaluate_predictions(y_test, test_lin_pred),
-            "catboost_tuned": _evaluate_predictions(y_test, test_cb_pred),
-        }
 
     with (args.artifact_dir / "model_metadata.json").open("w", encoding="utf-8") as f:
         json.dump(metadata, f, indent=2)

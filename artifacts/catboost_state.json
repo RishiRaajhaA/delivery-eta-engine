@@ -9,9 +9,9 @@
     "is_weekend": 0.0,
     "is_peak_hour": 1.0,
     "is_festival": 0.0,
-    "rider_avg_last_20": 38.749,
+    "rider_avg_last_20": 38.7485,
     "rider_completed_order_count": 87.0,
-    "zone_avg_prep_last_hour": 16.029
+    "zone_avg_prep_last_hour": 16.029166666666665
   },
   "best_params": {
     "depth": 8,

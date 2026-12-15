@@ -147,6 +147,8 @@ class CatBoostDeliveryModel:
     def load(cls, model_path: Path, state_path: Path) -> "CatBoostDeliveryModel":
         with state_path.open("r", encoding="utf-8") as f:
             state = json.load(f)
+        if state.get('feature_order') != ALL_MODEL_FEATURES or state.get('categorical_features') != CATEGORICAL_FEATURES:
+            raise ValueError('Saved preprocessing feature order differs from inference contract')
         inst = cls(params=state.get("best_params"))
         inst.train_medians_ = state["train_medians"]
         inst.best_params_ = state.get("best_params")

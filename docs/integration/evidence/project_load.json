@@ -1,0 +1,24 @@
+{
+  "database": "delivery_eta_project",
+  "ingestion": {
+    "rows": 500000,
+    "status": "loaded"
+  },
+  "split_counts": [
+    {
+      "split": "sealed_test",
+      "n": 75000
+    },
+    {
+      "split": "train",
+      "n": 350000
+    },
+    {
+      "split": "validation",
+      "n": 75000
+    }
+  ],
+  "sealed_outcomes": 0,
+  "elapsed_with_maintenance_seconds": 14.540216000001237,
+  "source": "unchanged Member 1 generator seed42, previously validated source; published manifest reverified"
+}

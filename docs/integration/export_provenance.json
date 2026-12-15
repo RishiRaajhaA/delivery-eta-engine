@@ -1,0 +1,84 @@
+{
+  "historical_contract": "1.0",
+  "precision": "full",
+  "authority": "proposed authoritative SQL source; Member 1 final agreement pending",
+  "split_counts": [
+    {
+      "split": "sealed_test",
+      "rows": 75000
+    },
+    {
+      "split": "train",
+      "rows": 350000
+    },
+    {
+      "split": "validation",
+      "rows": 75000
+    }
+  ],
+  "artifacts": {
+    "training": {
+      "path": "data/member1_training_features.csv",
+      "rows": 425000,
+      "columns": [
+        "order_id",
+        "rider_id",
+        "restaurant_id",
+        "order_timestamp",
+        "distance_km",
+        "prep_time_min",
+        "weather",
+        "traffic_level",
+        "rider_rating",
+        "active_orders",
+        "vehicle_type",
+        "city_zone",
+        "is_festival",
+        "split",
+        "actual_delivery_time_min",
+        "rider_avg_last_20",
+        "rider_completed_order_count",
+        "zone_avg_prep_last_hour"
+      ],
+      "sha256": "2d7d2ba853a08a205c6782681faad9d5470aa709b72671053e439621f2f6a135",
+      "bytes": 56459088
+    },
+    "sealed_prediction_inputs": {
+      "path": "data/member1_sealed_features.csv",
+      "rows": 75000,
+      "columns": [
+        "order_id",
+        "rider_id",
+        "restaurant_id",
+        "order_timestamp",
+        "distance_km",
+        "prep_time_min",
+        "weather",
+        "traffic_level",
+        "rider_rating",
+        "active_orders",
+        "vehicle_type",
+        "city_zone",
+        "is_festival",
+        "rider_avg_last_20",
+        "rider_completed_order_count",
+        "zone_avg_prep_last_hour"
+      ],
+      "sha256": "be464a108db9e56a9c8d90e374946f8c60f37e71321e2977f706f9107c846612",
+      "bytes": 9016270
+    }
+  },
+  "serving_csv_sha256": "3ef9777a3770b0c9db2d365cf1215f0f3319885018bd2ad232cc60e982d79545",
+  "membership_sha256": "72fd4e3e526835ab16cdb2de372b7012f557991a03b58a3d386378de5a2b5439",
+  "sql_sha256": {
+    "features.sql": "f94b76dbbcdf11c167180167c2ca414c7e66607e7c647294f8df4c4e0927d296",
+    "export_features.sql": "be6ca1bc844b2dc840e50815169b32aac563e335e0477b35dd4ed402145f6797",
+    "prediction_features.sql": "e4d2b25234b7c25e124baf465b5d7be26a4d7a73595b5ed007f07de306152268"
+  },
+  "contract_sha256": "e7930c5cc8325b01cbac8ed1e9f6081e66162478e11dbfc2981a24206e377bd1",
+  "code_sha": "91f693bb8064ed7fa01a3ada09f9950ec280c15c",
+  "working_tree_changes": true,
+  "no_model_training_or_sealed_evaluation": true,
+  "verified_implementation_commit": "356e999daa29fcdc0e6976bb428cd77041874fcb",
+  "verification_note": "Export ran before implementation commit with working_tree_changes=true; committed SQL contents verified against recorded SHA-256 values."
+}

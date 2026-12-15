@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.016" timestamp="2026-12-14T22:47:40.011325+05:30" hostname="DevStar"><testcase classname="module_2_backend.tests.test_audit_adversarial" name="test_utf8_model_metadata_is_preserved_on_windows" time="0.022"><failure message="module_2_backend.services.prediction_service.ModelUnavailable: model initialization failed">module_2_backend\services\prediction_service.py:26: in __init__
+    metadata = json.loads(Path(os.environ['MODEL_METADATA']).read_text())
+..\..\..\AppData\Local\Programs\Python\Python310\lib\pathlib.py:1135: in read_text
+    return f.read()
+..\..\..\AppData\Local\Programs\Python\Python310\lib\encodings\cp1252.py:23: in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+E   UnicodeDecodeError: 'charmap' codec can't decode byte 0x8d in position 27: character maps to &lt;undefined&gt;
+
+The above exception was the direct cause of the following exception:
+module_2_backend\tests\test_audit_adversarial.py:195: in test_utf8_model_metadata_is_preserved_on_windows
+    assert PredictionService().version == metadata['model_version']
+module_2_backend\services\prediction_service.py:42: in __init__
+    raise ModelUnavailable('model initialization failed') from exc
+E   module_2_backend.services.prediction_service.ModelUnavailable: model initialization failed</failure></testcase></testsuite></testsuites>

@@ -68,6 +68,12 @@ def _validate_inference_inputs(row: dict) -> None:
     if missing:
         raise ValueError(f"Missing required inference fields: {missing}")
 
+    for key in ("distance_km", "prep_time_min", "active_orders"):
+        value = row[key]
+        if isinstance(value, (bool, np.bool_)) or not np.isfinite(float(value)):
+            raise ValueError(f"{key} must be a finite numeric measurement")
+    if float(row["active_orders"]) != int(row["active_orders"]):
+        raise ValueError("active_orders must be an integer")
     if float(row["distance_km"]) <= 0.0:
         raise ValueError("distance_km must be > 0.")
     if float(row["prep_time_min"]) < 1.0:
@@ -116,7 +122,7 @@ def predict_delivery_time(
     model_type: str = "catboost",
 ) -> float:
     """Predict delivery duration in minutes for a single order feature dict."""
-    art_dir = str(Path(artifact_dir) if artifact_dir is not None else DEFAULT_ARTIFACT_DIR)
+    art_dir = str(Path(artifact_dir) if artifact_dir is not None else Path(os.getenv("MODEL_ARTIFACT_DIR", str(DEFAULT_ARTIFACT_DIR))))
     df = _prepare_single_row(features)
 
     if model_type == "catboost":

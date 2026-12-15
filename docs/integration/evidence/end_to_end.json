@@ -1,0 +1,526 @@
+{
+  "status": "PASS",
+  "sql_reference_rows": 425000,
+  "max_absolute_feature_difference": {
+    "rider_avg_last_20": 5.684341886080802e-14,
+    "rider_completed_order_count": 0.0,
+    "zone_avg_prep_last_hour": 2.1884716261411086e-11
+  },
+  "sql_live_api_samples": [
+    {
+      "order_id": 1,
+      "direct_min": 27.445,
+      "api_min": 27.445
+    },
+    {
+      "order_id": 4293,
+      "direct_min": 32.494,
+      "api_min": 32.494
+    },
+    {
+      "order_id": 8586,
+      "direct_min": 58.992,
+      "api_min": 58.992
+    },
+    {
+      "order_id": 12879,
+      "direct_min": 43.808,
+      "api_min": 43.808
+    },
+    {
+      "order_id": 17172,
+      "direct_min": 34.183,
+      "api_min": 34.183
+    },
+    {
+      "order_id": 21465,
+      "direct_min": 47.43,
+      "api_min": 47.43
+    },
+    {
+      "order_id": 25758,
+      "direct_min": 31.264,
+      "api_min": 31.264
+    },
+    {
+      "order_id": 30051,
+      "direct_min": 19.533,
+      "api_min": 19.533
+    },
+    {
+      "order_id": 34344,
+      "direct_min": 17.148,
+      "api_min": 17.148
+    },
+    {
+      "order_id": 38637,
+      "direct_min": 18.971,
+      "api_min": 18.971
+    },
+    {
+      "order_id": 42930,
+      "direct_min": 38.385,
+      "api_min": 38.385
+    },
+    {
+      "order_id": 47223,
+      "direct_min": 36.37,
+      "api_min": 36.37
+    },
+    {
+      "order_id": 51516,
+      "direct_min": 14.541,
+      "api_min": 14.541
+    },
+    {
+      "order_id": 55808,
+      "direct_min": 43.131,
+      "api_min": 43.131
+    },
+    {
+      "order_id": 60101,
+      "direct_min": 36.293,
+      "api_min": 36.293
+    },
+    {
+      "order_id": 64394,
+      "direct_min": 48.483,
+      "api_min": 48.483
+    },
+    {
+      "order_id": 68687,
+      "direct_min": 16.855,
+      "api_min": 16.855
+    },
+    {
+      "order_id": 72980,
+      "direct_min": 32.221,
+      "api_min": 32.221
+    },
+    {
+      "order_id": 77273,
+      "direct_min": 68.975,
+      "api_min": 68.975
+    },
+    {
+      "order_id": 81566,
+      "direct_min": 43.62,
+      "api_min": 43.62
+    },
+    {
+      "order_id": 85859,
+      "direct_min": 5.396,
+      "api_min": 5.396
+    },
+    {
+      "order_id": 90152,
+      "direct_min": 25.04,
+      "api_min": 25.04
+    },
+    {
+      "order_id": 94445,
+      "direct_min": 35.497,
+      "api_min": 35.497
+    },
+    {
+      "order_id": 98738,
+      "direct_min": 20.849,
+      "api_min": 20.849
+    },
+    {
+      "order_id": 103031,
+      "direct_min": 36.763,
+      "api_min": 36.763
+    },
+    {
+      "order_id": 107323,
+      "direct_min": 28.838,
+      "api_min": 28.838
+    },
+    {
+      "order_id": 111616,
+      "direct_min": 50.805,
+      "api_min": 50.805
+    },
+    {
+      "order_id": 115909,
+      "direct_min": 39.906,
+      "api_min": 39.906
+    },
+    {
+      "order_id": 120202,
+      "direct_min": 49.464,
+      "api_min": 49.464
+    },
+    {
+      "order_id": 124495,
+      "direct_min": 31.757,
+      "api_min": 31.757
+    },
+    {
+      "order_id": 128788,
+      "direct_min": 27.914,
+      "api_min": 27.914
+    },
+    {
+      "order_id": 133081,
+      "direct_min": 29.69,
+      "api_min": 29.69
+    },
+    {
+      "order_id": 137374,
+      "direct_min": 31.838,
+      "api_min": 31.838
+    },
+    {
+      "order_id": 141667,
+      "direct_min": 21.603,
+      "api_min": 21.603
+    },
+    {
+      "order_id": 145960,
+      "direct_min": 43.937,
+      "api_min": 43.937
+    },
+    {
+      "order_id": 150253,
+      "direct_min": 25.947,
+      "api_min": 25.947
+    },
+    {
+      "order_id": 154546,
+      "direct_min": 32.023,
+      "api_min": 32.023
+    },
+    {
+      "order_id": 158839,
+      "direct_min": 33.183,
+      "api_min": 33.183
+    },
+    {
+      "order_id": 163131,
+      "direct_min": 24.506,
+      "api_min": 24.506
+    },
+    {
+      "order_id": 167424,
+      "direct_min": 26.524,
+      "api_min": 26.524
+    },
+    {
+      "order_id": 171717,
+      "direct_min": 41.518,
+      "api_min": 41.518
+    },
+    {
+      "order_id": 176010,
+      "direct_min": 24.171,
+      "api_min": 24.171
+    },
+    {
+      "order_id": 180303,
+      "direct_min": 24.431,
+      "api_min": 24.431
+    },
+    {
+      "order_id": 184596,
+      "direct_min": 36.694,
+      "api_min": 36.694
+    },
+    {
+      "order_id": 188889,
+      "direct_min": 46.351,
+      "api_min": 46.351
+    },
+    {
+      "order_id": 193182,
+      "direct_min": 36.632,
+      "api_min": 36.632
+    },
+    {
+      "order_id": 197475,
+      "direct_min": 33.265,
+      "api_min": 33.265
+    },
+    {
+      "order_id": 201768,
+      "direct_min": 37.229,
+      "api_min": 37.229
+    },
+    {
+      "order_id": 206061,
+      "direct_min": 29.828,
+      "api_min": 29.828
+    },
+    {
+      "order_id": 210354,
+      "direct_min": 25.011,
+      "api_min": 25.011
+    },
+    {
+      "order_id": 214646,
+      "direct_min": 50.862,
+      "api_min": 50.862
+    },
+    {
+      "order_id": 218939,
+      "direct_min": 34.642,
+      "api_min": 34.642
+    },
+    {
+      "order_id": 223232,
+      "direct_min": 21.085,
+      "api_min": 21.085
+    },
+    {
+      "order_id": 227525,
+      "direct_min": 29.47,
+      "api_min": 29.47
+    },
+    {
+      "order_id": 231818,
+      "direct_min": 46.02,
+      "api_min": 46.02
+    },
+    {
+      "order_id": 236111,
+      "direct_min": 34.15,
+      "api_min": 34.15
+    },
+    {
+      "order_id": 240404,
+      "direct_min": 21.371,
+      "api_min": 21.371
+    },
+    {
+      "order_id": 244697,
+      "direct_min": 56.45,
+      "api_min": 56.45
+    },
+    {
+      "order_id": 248990,
+      "direct_min": 42.866,
+      "api_min": 42.866
+    },
+    {
+      "order_id": 253283,
+      "direct_min": 46.178,
+      "api_min": 46.178
+    },
+    {
+      "order_id": 257576,
+      "direct_min": 54.5,
+      "api_min": 54.5
+    },
+    {
+      "order_id": 261869,
+      "direct_min": 45.715,
+      "api_min": 45.715
+    },
+    {
+      "order_id": 266161,
+      "direct_min": 21.159,
+      "api_min": 21.159
+    },
+    {
+      "order_id": 270454,
+      "direct_min": 23.56,
+      "api_min": 23.56
+    },
+    {
+      "order_id": 274747,
+      "direct_min": 95.799,
+      "api_min": 95.799
+    },
+    {
+      "order_id": 279040,
+      "direct_min": 32.575,
+      "api_min": 32.575
+    },
+    {
+      "order_id": 283333,
+      "direct_min": 50.504,
+      "api_min": 50.504
+    },
+    {
+      "order_id": 287626,
+      "direct_min": 59.215,
+      "api_min": 59.215
+    },
+    {
+      "order_id": 291919,
+      "direct_min": 19.768,
+      "api_min": 19.768
+    },
+    {
+      "order_id": 296212,
+      "direct_min": 49.262,
+      "api_min": 49.262
+    },
+    {
+      "order_id": 300505,
+      "direct_min": 27.404,
+      "api_min": 27.404
+    },
+    {
+      "order_id": 304798,
+      "direct_min": 59.278,
+      "api_min": 59.278
+    },
+    {
+      "order_id": 309091,
+      "direct_min": 116.058,
+      "api_min": 116.058
+    },
+    {
+      "order_id": 313384,
+      "direct_min": 35.827,
+      "api_min": 35.827
+    },
+    {
+      "order_id": 317677,
+      "direct_min": 45.334,
+      "api_min": 45.334
+    },
+    {
+      "order_id": 321969,
+      "direct_min": 19.401,
+      "api_min": 19.401
+    },
+    {
+      "order_id": 326262,
+      "direct_min": 51.644,
+      "api_min": 51.644
+    },
+    {
+      "order_id": 330555,
+      "direct_min": 36.155,
+      "api_min": 36.155
+    },
+    {
+      "order_id": 334848,
+      "direct_min": 29.133,
+      "api_min": 29.133
+    },
+    {
+      "order_id": 339141,
+      "direct_min": 18.854,
+      "api_min": 18.854
+    },
+    {
+      "order_id": 343434,
+      "direct_min": 65.834,
+      "api_min": 65.834
+    },
+    {
+      "order_id": 347727,
+      "direct_min": 43.145,
+      "api_min": 43.145
+    },
+    {
+      "order_id": 352020,
+      "direct_min": 89.146,
+      "api_min": 89.146
+    },
+    {
+      "order_id": 356313,
+      "direct_min": 39.521,
+      "api_min": 39.521
+    },
+    {
+      "order_id": 360606,
+      "direct_min": 40.452,
+      "api_min": 40.452
+    },
+    {
+      "order_id": 364899,
+      "direct_min": 46.502,
+      "api_min": 46.502
+    },
+    {
+      "order_id": 369192,
+      "direct_min": 28.12,
+      "api_min": 28.12
+    },
+    {
+      "order_id": 373484,
+      "direct_min": 28.697,
+      "api_min": 28.697
+    },
+    {
+      "order_id": 377777,
+      "direct_min": 24.596,
+      "api_min": 24.596
+    },
+    {
+      "order_id": 382070,
+      "direct_min": 43.411,
+      "api_min": 43.411
+    },
+    {
+      "order_id": 386363,
+      "direct_min": 24.375,
+      "api_min": 24.375
+    },
+    {
+      "order_id": 390656,
+      "direct_min": 37.9,
+      "api_min": 37.9
+    },
+    {
+      "order_id": 394949,
+      "direct_min": 32.703,
+      "api_min": 32.703
+    },
+    {
+      "order_id": 399242,
+      "direct_min": 28.66,
+      "api_min": 28.66
+    },
+    {
+      "order_id": 403535,
+      "direct_min": 39.518,
+      "api_min": 39.518
+    },
+    {
+      "order_id": 407828,
+      "direct_min": 20.246,
+      "api_min": 20.246
+    },
+    {
+      "order_id": 412121,
+      "direct_min": 44.33,
+      "api_min": 44.33
+    },
+    {
+      "order_id": 416414,
+      "direct_min": 82.272,
+      "api_min": 82.272
+    },
+    {
+      "order_id": 420707,
+      "direct_min": 36.278,
+      "api_min": 36.278
+    },
+    {
+      "order_id": 425000,
+      "direct_min": 60.149,
+      "api_min": 60.149
+    }
+  ],
+  "health": {
+    "status": "ready",
+    "database": "up",
+    "model_version": "v1.0.0-integration.1",
+    "temporary_predictor": false
+  },
+  "version": {
+    "model_version": "v1.0.0-integration.1",
+    "git_commit_sha": "00cce65773dd9fd1ffda24c0f71d55fd27e492f5",
+    "historical_feature_contract": "1.0"
+  },
+  "sealed_outcomes_in_database": 0,
+  "sealed_labels_accessed": false,
+  "dataset_split_checks": "PASS",
+  "binary_sha256": "916f80b095c00ee4dbea2ba102d60f69119b69f45f25e3349f7ac73fa0f20d4a"
+}

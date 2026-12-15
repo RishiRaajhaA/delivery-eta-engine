@@ -1,0 +1,7 @@
+order_id,rider_id,restaurant_id,order_timestamp,distance_km,prep_time_min,weather,traffic_level,rider_rating,active_orders,vehicle_type,city_zone,is_festival,completion_timestamp,actual_delivery_time_min
+900001,1,1,2026-01-01T10:00:00Z,5,20,Sunny,Low,4.5,1,Scooter,Urban,false,2026-01-01T10:30:00Z,30
+900002,1,1,2026-01-01T10:20:00Z,4,15,Sunny,Medium,4.5,2,Scooter,Urban,false,2026-01-01T11:00:00Z,40
+900003,2,2,2026-01-01T10:30:00Z,3,10,Cloudy,Low,4,0,Bicycle,Suburban,false,,
+900004,1,1,2026-01-01T11:00:00Z,6,25,Rainy,High,4.5,1,Scooter,Urban,true,2026-01-01T11:45:00Z,45
+900005,2,2,2026-01-01T11:30:00Z,7,20,Rainy,Severe,4,2,Bicycle,Suburban,true,2026-01-01T12:20:00Z,50
+900006,1,1,2026-01-01T12:00:00Z,5,15,Sunny,Low,4.5,1,Scooter,Urban,false,,

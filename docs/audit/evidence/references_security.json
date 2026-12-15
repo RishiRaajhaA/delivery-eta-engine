@@ -1,0 +1,38 @@
+{
+  "references": [
+    {
+      "name": "AI_ML_Intern_Hiring_Hackathon___Value Health.pdf",
+      "bytes": 409985,
+      "sha256": "5c9564ad2c898d018371c34b476f61ae1d559895e01e7f8949f8be3913e0afdb"
+    },
+    {
+      "name": "Track_B_Food_Delivery_Time_Prediction 1.pdf",
+      "bytes": 60528,
+      "sha256": "54953511c65f773050e34f77c94ddc68f672cabb81b28a15f4429bc1c39041d4"
+    },
+    {
+      "name": "Track_B_Team_Development_Plan.docx",
+      "bytes": 43190,
+      "sha256": "00ce70ff1068613bf8fb9942c4aa889fd0b37b2bd23415f28ea4d1c15672425d"
+    }
+  ],
+  "known_local_secret_scan": {
+    "files_scanned": 74,
+    "password_found": false
+  },
+  "public_fixture_rows_retained": 6,
+  "database_tables": [
+    {
+      "schemaname": "public",
+      "tablename": "schema_migrations"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "orders"
+    },
+    {
+      "schemaname": "public",
+      "tablename": "ingestion_audit"
+    }
+  ]
+}

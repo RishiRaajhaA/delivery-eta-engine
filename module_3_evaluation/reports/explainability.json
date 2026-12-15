@@ -1,0 +1,181 @@
+{
+  "computed": true,
+  "method": "CatBoost TreeSHAP (ShapValues) plus permutation MAE",
+  "sample_size": 1000,
+  "seed": 42,
+  "features": [
+    {
+      "feature": "distance_km",
+      "mean_abs_shap": 10.39,
+      "mean_shap": 0.2428
+    },
+    {
+      "feature": "vehicle_type",
+      "mean_abs_shap": 6.1583,
+      "mean_shap": 0.0219
+    },
+    {
+      "feature": "prep_time_min",
+      "mean_abs_shap": 4.5111,
+      "mean_shap": 0.2249
+    },
+    {
+      "feature": "active_orders",
+      "mean_abs_shap": 4.4367,
+      "mean_shap": -0.2409
+    },
+    {
+      "feature": "traffic_level",
+      "mean_abs_shap": 2.4186,
+      "mean_shap": -0.0246
+    },
+    {
+      "feature": "weather",
+      "mean_abs_shap": 2.1412,
+      "mean_shap": 0.1995
+    },
+    {
+      "feature": "rider_rating",
+      "mean_abs_shap": 0.8482,
+      "mean_shap": 0.0282
+    },
+    {
+      "feature": "rider_avg_last_20",
+      "mean_abs_shap": 0.8416,
+      "mean_shap": -0.0723
+    },
+    {
+      "feature": "is_peak_hour",
+      "mean_abs_shap": 0.6771,
+      "mean_shap": 0.0345
+    },
+    {
+      "feature": "distance_band",
+      "mean_abs_shap": 0.3542,
+      "mean_shap": -0.0443
+    },
+    {
+      "feature": "city_zone",
+      "mean_abs_shap": 0.2899,
+      "mean_shap": 0.0118
+    },
+    {
+      "feature": "is_festival",
+      "mean_abs_shap": 0.2792,
+      "mean_shap": -0.0544
+    },
+    {
+      "feature": "rider_completed_order_count",
+      "mean_abs_shap": 0.0672,
+      "mean_shap": 0.05
+    },
+    {
+      "feature": "order_hour",
+      "mean_abs_shap": 0.0068,
+      "mean_shap": -0.0004
+    },
+    {
+      "feature": "zone_avg_prep_last_hour",
+      "mean_abs_shap": 0.0051,
+      "mean_shap": -0.0
+    },
+    {
+      "feature": "day_of_week",
+      "mean_abs_shap": 0.0029,
+      "mean_shap": -0.0002
+    },
+    {
+      "feature": "is_weekend",
+      "mean_abs_shap": 0.0005,
+      "mean_shap": 0.0
+    }
+  ],
+  "permutation": [
+    {
+      "feature": "distance_km",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": 12.193
+    },
+    {
+      "feature": "vehicle_type",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": 6.0441
+    },
+    {
+      "feature": "prep_time_min",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": 3.9356
+    },
+    {
+      "feature": "active_orders",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": 3.821
+    },
+    {
+      "feature": "traffic_level",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": 2.0561
+    },
+    {
+      "feature": "weather",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": 1.4569
+    },
+    {
+      "feature": "distance_band",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": 0.3265
+    },
+    {
+      "feature": "rider_rating",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": 0.2231
+    },
+    {
+      "feature": "rider_avg_last_20",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": 0.2217
+    },
+    {
+      "feature": "is_peak_hour",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": 0.1244
+    },
+    {
+      "feature": "is_festival",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": 0.0898
+    },
+    {
+      "feature": "city_zone",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": 0.0673
+    },
+    {
+      "feature": "rider_completed_order_count",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": 0.0012
+    },
+    {
+      "feature": "is_weekend",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": 0.0
+    },
+    {
+      "feature": "day_of_week",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": -0.0009
+    },
+    {
+      "feature": "order_hour",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": -0.0012
+    },
+    {
+      "feature": "zone_avg_prep_last_hour",
+      "baseline_mae": 3.0432,
+      "mae_increase_min": -0.0012
+    }
+  ],
+  "interpretation": "A positive mean SHAP value is associated with a longer predicted delivery on this sample. These are associations inside the frozen model, not causes of a late order."
+}

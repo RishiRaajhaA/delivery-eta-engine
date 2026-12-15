@@ -1,0 +1,19 @@
+{
+  "command": "python -u -m module_1_ml.models.train --sql-features-path data/integration/training_features.parquet --festival-sql-features-path data/integration/festival_features.parquet --fixed-params config/selected_model.json --model-version v1.0.0-integration.1",
+  "configuration": {
+    "depth": 8,
+    "learning_rate": 0.06,
+    "l2_leaf_reg": 5.0,
+    "iterations": 1100
+  },
+  "seed": 42,
+  "selected_algorithm": "CatBoost MAE regression",
+  "early_stopping_rounds": 60,
+  "model_best_iteration": 329,
+  "saved_trees": 330,
+  "wall_seconds_from_log_creation_to_metadata_write": 53.794,
+  "timing_scope": "Filesystem interval for completed recreation command; no separate CPU timer was instrumented",
+  "sealed_labels_opened": false,
+  "original_result_equivalence_claimed": false,
+  "reason": "Missing original binaries and verified SQL/Python precision mismatch; user approved recreation without new search"
+}

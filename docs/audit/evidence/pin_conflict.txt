@@ -1,0 +1,16 @@
+Collecting numpy==2.2.5
+  Using cached numpy-2.2.5-cp310-cp310-win_amd64.whl (12.9 MB)
+
+The conflict is caused by:
+    The user requested numpy==2.2.5
+    The user requested numpy==2.2.6
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip attempt to solve the dependency conflict
+
+ERROR: Cannot install numpy==2.2.5 and numpy==2.2.6 because these package versions have conflicting dependencies.
+ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+
+[notice] A new release of pip is available: 23.0.1 -> 26.3.1
+[notice] To update, run: <USER_HOME>\Downloads\ValueHealth_Track-B\Module_2\.venv\Scripts\python.exe -m pip install --upgrade pip

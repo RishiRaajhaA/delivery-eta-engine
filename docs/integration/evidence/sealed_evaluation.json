@@ -1,0 +1,24 @@
+{
+  "sample_count": 75000,
+  "baseline_mae_min": 13.557296933333335,
+  "catboost_mae_min": 3.0048943866666664,
+  "improvement_over_baseline_pct": 77.83559361838176,
+  "alignment": "exact unique ID sets; labels reordered to existing prediction order",
+  "model_version": "v1.0.0-integration.1",
+  "artifact_sha256": {
+    "catboost_model.cbm": "916f80b095c00ee4dbea2ba102d60f69119b69f45f25e3349f7ac73fa0f20d4a",
+    "catboost_state.json": "2fc6f4a68114fd0e4b4b73ab34a9f7fd01a30052640c767c9df26341012dff56",
+    "baseline.joblib": "66fbf02e14b8e819663b592c60b75f609619a31fcefe7987cb460d157b019aa0",
+    "linear_regression.joblib": "5d0cde94c8346978ff8c962fdfd268ddc514d1f962686aebb285862c415440e8",
+    "model_metadata.json": "276cba213d2974c1c570e5457493b1a462ab0a7786902fbbce7dc53abdb05c09",
+    "feature_definitions.json": "6d6dcb5e24e1fa18e97445a3206593ce6592ab0f54d124868b390f0b25800bdd"
+  },
+  "prediction_sha256": "e2537c0645b874afb360376310ab512eef395e6a7c23a234abfa3472ffe28d2a",
+  "freeze_sha256": "a0ed8b68e9b6b0cd12ac3fa09281568c52749d363dee7110d64dcded5df0e527",
+  "evaluation_started_ist": "2026-12-15T15:57:50.943731+05:30",
+  "evaluation_completed_ist": "2026-12-15T15:57:51.064447+05:30",
+  "evaluation_commit": "75fd4a306446e9ff1fbf22fb5b006a05fa4e0a96",
+  "label_values_published": false,
+  "retrained_or_tuned": false,
+  "score_scope": "Single authorized final held-out evaluation of committed rounded predictions"
+}

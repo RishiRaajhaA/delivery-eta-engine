@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import math
 import json
 from pathlib import Path
 
@@ -37,8 +38,15 @@ def chronological_split(
     val_df = ordered.iloc[train_end:val_end].copy()
     test_df = ordered.iloc[val_end:].copy()
 
-    if len(test_df) < int(0.15 * n):
+    if len(test_df) < math.ceil(0.15 * n):
         raise ValueError("Sealed test set must contain at least 15% of rows.")
+    if not len(train_df) or not len(val_df) or not len(test_df):
+        raise ValueError("All three splits must be nonempty")
+    times = [pd.to_datetime(part.order_timestamp, format='ISO8601', utc=True) for part in (train_df, val_df, test_df)]
+    if times[0].max() >= times[1].min() or times[1].max() >= times[2].min():
+        raise ValueError("A timestamp cannot straddle chronological split boundaries")
+    if ordered.order_id.isna().any() or ordered.order_id.duplicated().any():
+        raise ValueError("Order IDs must be unique and non-null")
     return train_df, val_df, test_df
 
 

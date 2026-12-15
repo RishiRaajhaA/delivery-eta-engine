@@ -1,0 +1,111 @@
+{
+  "verified_at_ist": "2026-12-15T16:01:23.219326+05:30",
+  "accepted_commit": "7ec70eb7145436b96376a1fb6b7dfef3b92d279f",
+  "frozen_inputs_unchanged": true,
+  "model_prediction_bytes_unchanged": true,
+  "label_deserializations_in_authorized_evaluation": 1,
+  "required_files": {
+    "README.md": "PASS",
+    "DATA.md": "PASS",
+    "AI_USAGE.md": "PASS",
+    ".env.example": "PASS",
+    "requirements.txt": "PASS",
+    "docker-compose.yml": "PASS",
+    "contracts/split_manifest.json": "PASS",
+    "module_1_ml/data/generate_data.py": "PASS",
+    "module_1_ml/data/split_data.py": "PASS",
+    "module_1_ml/models/train.py": "PASS",
+    "module_2_backend/database/schema.sql": "PASS",
+    "module_2_backend/database/load_data.py": "PASS",
+    "module_2_backend/database/features.sql": "PASS",
+    "module_2_backend/database/export_features.sql": "PASS",
+    "module_2_backend/database/indexes.sql": "PASS",
+    "docs/integration/evidence/history_query_plans.json": "PASS",
+    "docs/architecture.md": "PASS",
+    "docs/data_model.md": "PASS",
+    "docs/api.md": "PASS",
+    "docs/evaluation.md": "PASS",
+    "docs/error_analysis.md": "PASS",
+    "docs/runbook.md": "PASS",
+    "docs/limitations.md": "PASS",
+    "docs/recommendations.md": "PASS",
+    "predictions.csv": "PASS"
+  },
+  "tests": {
+    "tests": 125,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "module_counts": {
+    "module_1_ml": 7,
+    "module_2_backend": 86,
+    "module_3_evaluation": 10,
+    "tests": 22
+  },
+  "prediction_file": {
+    "filename": "predictions.csv",
+    "columns": [
+      "order_id",
+      "predicted_delivery_time_min"
+    ],
+    "rows": 75000,
+    "unique_nonmissing_ids": true,
+    "finite_positive_minutes": true,
+    "no_ground_truth_columns": true,
+    "sha256": "e2537c0645b874afb360376310ab512eef395e6a7c23a234abfa3472ffe28d2a",
+    "matches_accepted_commit": true,
+    "official_template_status": "BLOCKED: exact filename/column ordering unconfirmed"
+  },
+  "official_documents_rechecked": {
+    "track_b_pages": 5,
+    "general_guide_pages": 15,
+    "specific_track_b_own_sealed_scoring_takes_precedence": true
+  },
+  "repository_visibility": {
+    "url": "https://github.com/RishiRaajhaA/delivery-eta-engine",
+    "public": true,
+    "template_repository": null,
+    "fork": false,
+    "permissions_changed": false
+  },
+  "histories_preserved": true,
+  "main_unchanged_from_origin_snapshot": true,
+  "secrets_scan": {
+    "known_credential_files": [],
+    "known_credential_in_history": false,
+    "heuristic_private_key_token_matches": false,
+    "scope": "Known local DB password and heuristic keys; not a guarantee against unknown credentials"
+  },
+  "sealed_labels_tracked": false,
+  "sealed_labels_path_ignored": true,
+  "sealed_outcomes_in_serving_db": 0,
+  "ai_usage_three_genuine_corrections": [
+    {
+      "mistake": "Duplicate CSV headers silently accepted by set comparison",
+      "detection": "Adversarial duplicate_header regression",
+      "correction": "Strict header cardinality and record width checks",
+      "evidence": "module_2_backend/tests/test_audit_adversarial.py::test_malformed_csv_not_silently_repaired"
+    },
+    {
+      "mistake": "Boolean/out-of-range numeric requests accepted",
+      "detection": "Adversarial API domain tests",
+      "correction": "Reject bool measurements and enforce PostgreSQL integer ranges",
+      "evidence": "module_2_backend/tests/test_audit_adversarial.py::test_api_rejects_values_outside_database_domain"
+    },
+    {
+      "mistake": "Offline/live fractional means differed through float arithmetic",
+      "detection": "Exact fractional parity regression",
+      "correction": "Matching numeric sum/count arithmetic and trim_scale",
+      "evidence": "module_2_backend/tests/test_audit_adversarial.py::test_fractional_averages_are_exactly_equal_offline_and_live"
+    }
+  ],
+  "no_remote_publication_or_main_merge": true,
+  "unresolved": [
+    "Official prediction template/filename and starter URL/origin",
+    "Separate kickoff data-layer change",
+    "Registration and official repo-link submission",
+    "Exact applicable freeze date and revised deadline; IST expected but not organizer-confirmed",
+    "Explicit approval before publication/main merge"
+  ]
+}

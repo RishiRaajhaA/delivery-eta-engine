@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.080" timestamp="2026-12-14T22:53:54.200805+05:30" hostname="DevStar"><testcase classname="module_2_backend.tests.test_audit_adversarial" name="test_fractional_averages_are_exactly_equal_offline_and_live" time="0.177"><failure message="assert 0.10000000000000002 == np.float64(0.1)">module_2_backend\tests\test_audit_adversarial.py:212: in test_fractional_averages_are_exactly_equal_offline_and_live
+    assert actual[feature] == exported.loc[4,feature]
+E   assert 0.10000000000000002 == np.float64(0.1)</failure></testcase></testsuite></testsuites>

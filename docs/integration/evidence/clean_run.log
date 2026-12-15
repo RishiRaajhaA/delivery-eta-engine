@@ -1,0 +1,15 @@
+{"history_rows": 500000, "festival_rows": 25000, "sealed_labels_evaluated": false}
+Exported actual frozen-model validation and festival handover; no sealed labels opened.
+{"rows": 75000, "sha256": "e2537c0645b874afb360376310ab512eef395e6a7c23a234abfa3472ffe28d2a", "sealed_labels_accessed": false, "model_version": "v1.0.0-integration.1"}
+INFO module_3_evaluation: Computing TreeSHAP and permutation importance on 1000 validation rows.
+INFO module_3_evaluation: Validation CatBoost MAE 3.0025 min on 75000 orders. Reports written to module_3_evaluation\reports
+{"status": "PASS", "sql_reference_rows": 425000, "real_http_prediction_parity_rows": 100}
+........................................................................ [ 59%]
+.................................................                        [100%]
+============================== warnings summary ===============================
+.venv\lib\site-packages\starlette\testclient.py:37
+  C:\Users\Karthikeya\Downloads\ValueHealth_Track-B\delivery-eta-engine-clean\.venv\lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+121 passed, 1 warning in 18.78s

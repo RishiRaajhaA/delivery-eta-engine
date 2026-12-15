@@ -27,3 +27,22 @@ evaluation_handover/*.csv
 catboost_info/
 .DS_Store
 Thumbs.db
+
+# Module 2 local state and generated handovers
+.env.project
+.integration-venv/
+data/audit/
+data/handover/
+
+# Local integration execution
+data/integration/
+reports/integration/
+.env.integration
+
+# Small frozen inference package is part of the submission.
+!artifacts/catboost_model.cbm
+!artifacts/baseline.joblib
+!artifacts/linear_regression.joblib
+
+# Small execution logs are intentional verification evidence.
+!docs/integration/evidence/*.log

@@ -1,0 +1,37 @@
+name: valuehealth-module2
+services:
+  postgres:
+    image: postgres:16.8
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-delivery_eta}
+      POSTGRES_USER: ${POSTGRES_USER:-eta}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  compatibility:
+    image: python:3.11.11-slim-bookworm
+    profiles: [compatibility]
+    working_dir: /workspace
+    volumes:
+      - .:/workspace:ro
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-delivery_eta}
+      POSTGRES_USER: ${POSTGRES_USER:-eta}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      PYTHONDONTWRITEBYTECODE: "1"
+      MODEL_MODE: unavailable
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: [python, module_2_backend/scripts/run_container_checks.py]
+volumes:
+  postgres_data:

@@ -1,0 +1,9 @@
+{
+  "scope": "Exact local DB password scan of tracked files/reachable history and heuristic private-key/token scan; not a guarantee against unknown credentials",
+  "credential_in_tracked_files": [],
+  "credential_in_reachable_history": false,
+  "heuristic_secret_files": [],
+  "tracked_files_over_10MiB": [],
+  "dotenv_tracked": false,
+  "remote_push_performed": false
+}
