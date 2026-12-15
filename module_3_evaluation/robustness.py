@@ -61,8 +61,12 @@ def attach_operating_columns(predictions: pd.DataFrame, features: pd.DataFrame |
         )
         if column in features.columns
     ]
-    feature_keys = features.loc[:, keep].drop_duplicates("order_id")
-    merged = frame.merge(feature_keys, on="order_id", how="left")
+    if "order_id" not in features or features["order_id"].isna().any() or features["order_id"].duplicated().any():
+        raise ValueError("Feature order_id values must be unique and non-null")
+    if set(frame["order_id"]) != set(features["order_id"]):
+        raise ValueError("Prediction and feature order IDs differ")
+    feature_keys = features.loc[:, keep]
+    merged = frame.merge(feature_keys, on="order_id", how="left", validate="one_to_one")
     if "is_peak_hour" in merged.columns:
         peak = pd.to_numeric(merged["is_peak_hour"], errors="coerce").fillna(0).astype(int)
         merged["peak_period"] = peak.map(lambda value: "Peak" if value == 1 else "Off-peak")

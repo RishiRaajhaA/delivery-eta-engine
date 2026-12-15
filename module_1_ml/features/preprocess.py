@@ -204,11 +204,12 @@ def compute_historical_features_leakage_free(
             heapq.heappush(inflight, (c_ns, t, int(order_id_col[i]), float(act)))
 
         # Any order placed strictly before a future timestamp contributes its known prep_time_min
-        pending_zone_flush.append((z, t, float(prep_col[i])))
+        if pd.notna(prep_col[i]):
+            pending_zone_flush.append((z, t, float(prep_col[i])))
 
-    combined["rider_avg_last_20"] = np.round(rider_avg_arr, 3)
+    combined["rider_avg_last_20"] = rider_avg_arr
     combined["rider_completed_order_count"] = rider_cnt_arr
-    combined["zone_avg_prep_last_hour"] = np.round(zone_prep_arr, 3)
+    combined["zone_avg_prep_last_hour"] = zone_prep_arr
 
     target_rows = combined[combined["_is_target_row"]].sort_values("_orig_pos")
     return target_rows.drop(columns=["_is_target_row", "_orig_pos", "_order_ns", "_comp_ns"]).reset_index(drop=True)

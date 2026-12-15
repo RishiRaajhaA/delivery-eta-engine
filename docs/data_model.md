@@ -1,3 +1,5 @@
+> Final integration update: the original rounding incompatibility and absent model described below have been resolved. Authoritative SQL features, a user-approved recreated frozen model, 425000 reference comparisons and 100 real API predictions are verified in [current compatibility](integration/COMPATIBILITY_MATRIX.md). Real-history plans include 500000 original orders plus25000 festival inputs. Earlier audit statements retain their historical scope.
+
 # PostgreSQL design and query evidence
 
 PostgreSQL 16.8 provides timestamp-with-time-zone semantics, CHECK constraints, atomic bulk COPY and EXPLAIN with buffers. `database/schema.sql` is a wide orders snapshot table: positive bigint primary key and rider/restaurant IDs; timestamptz order/completion times; float8 measurements/target; integer active orders; constrained category text; festival boolean; constrained split. `schema_migrations` tracks ordered, transactional migrations. `ingestion_audit` records source and manifest SHA-256, row count and ingestion time.

@@ -1,114 +1,103 @@
-# Delivery ETA Engine (`delivery-eta-engine`)
+# Delivery ETA Engine — ValueHealth Track B
 
-Food delivery duration prediction system for **ValueHealth AI · Track B (Food Delivery Time Prediction)**.
+Predict food delivery duration in minutes from order inputs and earlier history. PostgreSQL supplies matching historical features to CatBoost and FastAPI; independent evaluation measures accuracy, explains drivers and tests festival degradation.
 
-> **Current Repository Scope:** This `README.md` documents **Member 1 (`RishiRaajhaA`) — Predictive Intelligence** (`contracts/`, `module_1_ml/`, `DATA.md`, and `evaluation_handover/`). Infrastructure/PostgreSQL/API (Member 2) and evaluation/explainability/ops reporting (Member 3) sections will be added as those modules are merged.
+**Local integration works. Submission verdict: NOT READY pending authorized sealed scoring and release/event checks.** See [readiness](docs/integration/FINAL_READINESS_REPORT.md), [official traceability](docs/integration/REQUIREMENTS_TRACEABILITY.md), [compatibility](docs/integration/COMPATIBILITY_MATRIX.md) and [tests](docs/integration/TEST_RESULTS.md). No deployment is claimed. Changes stay local on `integration/final`; GitHub and main are unchanged.
 
----
+## Verified results
 
-## 1. Member 1 Scope & Ownership (`RishiRaajhaA`)
+Recreated model `v1.0.0-integration.1`: seed42, original selected depth8, learning_rate0.06, L2=5, maximum1100 iterations, existing60-round early stopping. Original binaries were absent; the user approved recreation with corrected SQL features. No new parameter search or original-model equivalence is claimed.
 
-| Component | Path | Responsibility |
-|---|---|---|
-| Shared Data & Feature Contracts | [contracts/](contracts/README.md) | Raw `orders` schema ([schema.json](contracts/schema.json)), feature rules ([feature_spec.json](contracts/feature_spec.json)), and sealed chronological split manifest ([split_manifest.json](contracts/split_manifest.json)) |
-| Synthetic Data & Validation | [module_1_ml/data/](module_1_ml/data/generate_data.py) | Seeded 500,000-row order generator (`generate_data.py`), 1,000-row integration sample, schema/temporal validator (`validate_data.py`), 70/15/15 sealed splitter (`split_data.py`), and 25,000-row festival-shift generator (`generate_festival_data.py`) |
-| Feature Engineering & Preprocessing | [module_1_ml/features/preprocess.py](module_1_ml/features/preprocess.py) | `Asia/Kolkata` local calendar features, `distance_band`, leakage-free UTC historical reference features (`completion_timestamp < order_timestamp`, `rider_avg_last_20` sorted by `order_timestamp DESC, order_id DESC`), and train-only imputers/encoders |
-| Model Training & Selection | [module_1_ml/models/](module_1_ml/models/train.py) | Median baseline (`baseline.py`), Ridge Linear Regression (`linear_regression.py`), tuned CatBoost Regressor (`catboost_model.py`), and handover exporter (`train.py`) |
-| Inference Contract | [module_1_ml/inference/predict.py](module_1_ml/inference/predict.py) | Stable `predict_delivery_time(features, model_type="catboost")` entrypoint with input validation and train-only cold-start imputation |
-| Automated Tests | [module_1_ml/tests/](module_1_ml/tests/test_preprocessing.py) | Unit tests for schema validation, chronological splitting, `Asia/Kolkata` features, strict `<` leakage prevention, tie-breaking, and inference contracts |
-| Data & Handover Docs | [DATA.md](DATA.md), [evaluation_handover/HANDOVER.md](evaluation_handover/HANDOVER.md) | Synthetic generation assumptions, messy cases, split documentation, and Member 3 handover usage |
-
----
-
-## 2. Approach & Key Design Choices
-
-1. **Realistic Nonlinear Data Generation ([DATA.md](DATA.md)):**
-   - 500,000 chronologically ordered UTC orders across 2,000 riders and 500 restaurants with lunch/dinner surges (`Asia/Kolkata`), `Bicycle` superlinear distance penalties, `Traffic × Weather × Vehicle` interactions, superlinear `active_orders` batching delay, ~3% missing `rider_rating`, unobserved prep overruns, and right-skewed incident noise.
-   - Separate 25,000-row **festival-shift** evaluation slice (`is_festival=True` with higher congestion, prep overruns, batching, and incident rates).
-2. **Leakage-Free Chronological Split:**
-   - Strict chronological **70% train (350,000) / 15% val (75,000) / 15% sealed test (75,000)** split committed in [contracts/split_manifest.json](contracts/split_manifest.json) (`seed=42`) before modeling.
-   - Sealed test labels (`test_labels_sealed.parquet`) are isolated from `test_inputs.parquet` and excluded from all training and tuning steps.
-3. **Strict Historical Context Rules:**
-   - Stored timestamps and historical feature windows use **UTC**; calendar features (`order_hour`, `day_of_week`, `is_weekend`, `is_peak_hour`) convert to **`Asia/Kolkata`**.
-   - `rider_avg_last_20` averages the rider's last 20 completed orders (`completion_timestamp < prediction_timestamp`) sorted by `order_timestamp DESC, order_id DESC`.
-   - `zone_avg_prep_last_hour` averages `prep_time_min` in the same `city_zone` over `[prediction_timestamp - 1 hour, prediction_timestamp)`.
-   - Unavailable historical averages stay `NULL`/`NaN` and are imputed model-side using **training-split medians only**.
-
----
-
-## 3. How to Run (Fresh Clone)
-
-### Setup (Python 3.10+)
-```powershell
-py -3.10 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-*(On Linux/macOS: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.)*
-
-### Generate Data, Validate, and Seal Split
-```powershell
-.\.venv\Scripts\python.exe -m module_1_ml.data.generate_data
-.\.venv\Scripts\python.exe -m module_1_ml.data.validate_data
-.\.venv\Scripts\python.exe -m module_1_ml.data.split_data
-.\.venv\Scripts\python.exe -m module_1_ml.data.generate_festival_data
-```
-
-### Train, Tune, and Export Handover Artifacts
-```powershell
-.\.venv\Scripts\python.exe -m module_1_ml.models.train
-```
-*(Once Member 2's PostgreSQL feature export is ready, pass `--sql-features-path <export_path>`. Run `--run-sealed-test` only once after final model freeze.)*
-
-### Run Automated Tests
-```powershell
-.\.venv\Scripts\python.exe -m pytest module_1_ml/tests -v
-```
-Current status: **7/7 tests passing**.
-
----
-
-## 4. Validation & Festival-Shift Results (`v1.0.0`)
-
-Recorded in [artifacts/model_metadata.json](artifacts/model_metadata.json) (`train=350,000`, `val=75,000`, `festival_shift=25,000`; `feature_source=python_leakage_free_reference`):
-
-| Model | Val MAE (min) | Val RMSE (min) | Val P90 Abs Error (min) | Festival Shift MAE (min) |
+| Dataset | Rows | Baseline MAE | Ridge MAE | CatBoost MAE |
 |---|---:|---:|---:|---:|
-| `median_baseline` | 14.3375 | 23.8036 | 28.3200 | 25.2698 |
-| `linear_regression` (`Ridge(alpha=1.0)`) | 7.0576 | 12.2735 | 14.1391 | 8.1455 |
-| `catboost_tuned` (Trial 2: `depth=8`, `lr=0.06`, `l2_leaf_reg=5.0`, `best_iteration=334`) | **3.0012** | **4.0727** | **6.0331** | **4.4265** |
+| Validation | 75000 | 14.3375 | 7.0576 | 3.0025 |
+| Festival shift | 25000 | 25.2698 | 8.2466 | 4.6529 |
+| Sealed later test | 75000 | Not scored | Not scored | Not scored |
 
----
+MAE is in minutes. Validation baseline improvement:79.06%; festival degradation:54.97%. Sealed labels remain unopened by explicit instruction. `predictions.csv` contains one positive finite prediction per sealed order, matched to the committed ID hash. Its columns follow Member1's exporter; actual starter-template confirmation remains outstanding.
 
-## 5. Inference Interface (For Member 2 API Integration)
+[Evaluation](docs/evaluation.md), [error analysis](docs/error_analysis.md), [operations recommendations](docs/recommendations.md), [checksums](artifacts/freeze.json), [real HTTP parity](docs/integration/evidence/end_to_end.json).
 
-```python
-from module_1_ml.inference.predict import predict_delivery_time
+## Fresh clone setup
 
-eta_minutes = predict_delivery_time(
-    {
-        "order_timestamp": "2025-10-01T14:00:00Z",
-        "distance_km": 4.5,
-        "prep_time_min": 15.0,
-        "weather": "Rainy",
-        "traffic_level": "High",
-        "rider_rating": None,
-        "active_orders": 2,
-        "vehicle_type": "Scooter",
-        "city_zone": "Urban",
-        "is_festival": False,
-        "rider_avg_last_20": None,
-        "rider_completed_order_count": 0,
-        "zone_avg_prep_last_hour": None,
-    },
-    model_type="catboost",  # also supports "baseline" and "linear"
-)
+Prerequisites: Python3.10, Git, Docker with Linux containers, memory for425000-row dataframes and disk for database copies. Windows Python3.10.11 is verified; exact clean-run scope is in the evidence. The official requirement allows Python3.10 or later. No cloud key is needed.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/setup.ps1
 ```
 
-## Member 2 infrastructure integration preparation
+This creates a pinned venv, creates ignored `.env` with a random local password if absent, starts PostgreSQL16.8 on loopback55433 in the dedicated `valuehealth-final` compose project, generates/validates/seals data, loads input-only serving data, exports SQL features, loads committed frozen models, regenerates handovers/submission predictions, writes reports/SHAP, checks a real HTTP server and runs tests. It does not retrain or open sealed labels. Pass `-UseExistingDatabase` for an already configured dedicated database. Existing volumes/credentials are preserved.
 
-PostgreSQL, historical features and FastAPI are in `module_2_backend/`. See [integration handover](docs/integration/MEMBER1_HANDOVER.md) for isolated backend setup, project loading, full-precision SQL exports and outstanding model gates. Root requirements remain Member 1's published environment; do not combine them blindly with the backend lock. Python 3.11 is the final integration target.
+Linux/macOS: create/activate a venv, install `requirements.txt`, configure `.env` from `.env.example`, start `docker compose -p valuehealth-final up -d --wait postgres`, then `python -m scripts.run_project`. A complete fresh Linux integration run is not claimed.
 
+Start the API after setup:
 
-## Member 3 evaluation
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn module_2_backend.api.main:app --host 127.0.0.1 --port 8000
+```
 
-See [evaluation module](module_3_evaluation/README.md).
+`/docs` provides OpenAPI, `/health` checks database/model readiness, `/version` returns model version and actual Git commit SHA.
+
+```powershell
+$body = '{"order_id":900001,"rider_id":1,"restaurant_id":1,"order_timestamp":"2026-02-01T12:00:00Z","distance_km":5,"prep_time_min":12,"weather":"Sunny","traffic_level":"Low","rider_rating":4.5,"active_orders":1,"vehicle_type":"Scooter","city_zone":"Urban","is_festival":false}'
+Invoke-RestMethod http://127.0.0.1:8000/predict -Method Post -ContentType 'application/json' -Body $body
+```
+
+Response: `predicted_delivery_time_min`, `model_version`, `status`. Invalid requests return422; missing model/database returns503. Missing rating/history uses train-fitted imputation; missing required direct-inference measurements or unsupported categories produce clear errors. Nullable storage fields do not guarantee every incomplete row can be scored.
+
+## Approach and architecture
+
+`generator → sealed chronological split → PostgreSQL → SQL features → models → API/evaluation → reports`.
+
+500000 synthetic orders across2000 riders and500 restaurants use the original pre-fit seed/manifest and70/15/15 split. Independent25000-order festival data increases congestion, batching and incidents. [DATA.md](DATA.md) describes nonlinear relationships, noise and missing cases; results describe generated assumptions, not actual customer deployment accuracy.
+
+A wide PostgreSQL order snapshot supports exports and rider/zone as-of lookups without speculative dimensions. Keys/checks constrain identities, categories, quantities and timestamps; serving storage prohibits sealed outcomes. Validated atomic COPY enforces schema, membership, chronology and source hashes. Exact repeat loading is idempotent. [Data model and partition design](docs/data_model.md).
+
+UTC controls history; Asia/Kolkata controls calendar/peak features. Rider means/counts require earlier creation and strictly earlier completion, never sealed outcomes. Last20 eligible rows use deterministic time/ID order. Zone prep uses known estimates in `[t-1 hour,t)`, including earlier sealed inputs, never outcomes. SQL filters eligibility before ranking and uses explicit frames. Means retain full precision; unavailable averages stay null for train-only imputation.
+
+Ridge fits train-only scaling/one-hot encoding. CatBoost uses train-only medians, native categories and fixed feature order. Original metadata records three tuning candidates; recreation uses its selected configuration and original early stopping. Festival evaluation now uses serving-compatible label-free SQL. SHA256 binds model, preprocessing, metadata and serving identity. The small1.4MB model plus baseline/Ridge binaries are committed; generated raw data and handovers remain ignored and reproducible.
+
+Two covering B-tree paths match rider-history and zone/hour queries. [Plans before/after](docs/integration/evidence/history_query_plans.json) use actual500000 history plus25000 festival inputs in a disposable copy, with cache effects documented. Monthly range partitioning is a design only; no physical pruning or NoSQL cache is claimed. Direct SQL favors freshness/consistency at the cost of lookup work.
+
+## Structure and verification
+
+| Path | Purpose |
+|---|---|
+| `contracts/`, `DATA.md` | Schema, features, seed/split and data assumptions |
+| `module_1_ml/` | Generation, preprocessing, baseline/Ridge/CatBoost, inference |
+| `module_2_backend/` | Database/load/index/migrations, SQL features, API |
+| `module_3_evaluation/` | Statistics, residuals, slices, explanations, reports |
+| `artifacts/` | Small frozen inference package, hashes, serving binding |
+| `evaluation_handover/` | Generated validation/festival inputs |
+| `scripts/`, `tests/` | Integrated workflow, HTTP smoke checks, regressions |
+| `docs/integration/` | Six current integration reports and evidence |
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest module_1_ml/tests module_2_backend/tests module_3_evaluation/tests tests -q
+.\.venv\Scripts\python.exe -m scripts.verify_integration
+.\.venv\Scripts\python.exe -m module_3_evaluation.run_evaluation
+```
+
+Tests require a PostgreSQL account allowed to create/drop private UUID schemas; they preserve project tables. HTTP verification owns/stops its server. [Runbook](docs/runbook.md), [architecture](docs/architecture.md), [API](docs/api.md), [limitations](docs/limitations.md).
+
+Explicit recreation changes frozen artifacts; normal setup/serving/evaluation does not fit models:
+
+```powershell
+.\.venv\Scripts\python.exe -m module_1_ml.models.train --sql-features-path data/integration/training_features.parquet --festival-sql-features-path data/integration/festival_features.parquet --fixed-params config/selected_model.json --model-version v1.0.0-integration.1
+.\.venv\Scripts\python.exe -m scripts.freeze_model
+.\.venv\Scripts\python.exe -m scripts.export_predictions
+.\.venv\Scripts\python.exe -m scripts.predict_sealed
+```
+
+The old `--run-sealed-test` training flag refuses execution. Do not access sealed labels, tune on held-out/festival outcomes or claim final test metrics without authorization.
+
+## Contributions
+
+| Contributor | Preserved implementation |
+|---|---|
+| RishiRaajhaA / Member1 | Contracts, generator/split, features, training, inference, ML documentation |
+| Karthikeya Gutta / Member2 | PostgreSQL/load/migrations, SQL exports, API, tests, earlier readiness evidence |
+| K A VIGNESVARAN / Member3 | Metrics, residuals/slices, TreeSHAP/permutation, plots/reports, tests |
+| Codex Integration | Authorized local integration, fixes, approved recreation, cross-module execution and current docs |
+
+Member histories are intact. Original README snapshots: [Member1](docs/member1_original_readme.md), [Member3](docs/member3_original_readme.md). Earlier audits retain historical scope; current integration reports supersede stale compatibility claims. [AI usage](AI_USAGE.md).

@@ -7,11 +7,13 @@ Does not train a model and does not read sealed test labels.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import logging
 from pathlib import Path
 
 import pandas as pd
+import numpy as np
 
 from module_3_evaluation.explainability import explain_validation_sample, load_catboost_model
 from module_3_evaluation.metrics import evaluate_prediction_frame, load_predictions
@@ -64,6 +66,9 @@ def run_evaluation(
     festival_features = _read_parquet(handover_dir / "festival_features.parquet")
     metadata = _read_json(handover_dir / "model_metadata.json")
     feature_defs = _read_json(handover_dir / "feature_definitions.json")
+    provenance = verify_model_predictions(artifact_dir, metadata, validation, validation_features)
+    if festival is not None:
+        verify_model_predictions(artifact_dir, metadata, festival, festival_features)
 
     validation_summary = evaluate_prediction_frame(validation, "validation")
     festival_summary = evaluate_prediction_frame(festival, "festival_shift") if festival is not None else None
@@ -103,6 +108,7 @@ def run_evaluation(
         "festival_slices": festival_slices,
         "explainability": explainability,
         "training_metadata": metadata,
+        "provenance": provenance,
     }
 
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -135,6 +141,7 @@ def run_evaluation(
         "festival": festival_summary,
         "degradation": degradation,
         "validation_residuals": payload["validation_residuals"],
+        "provenance": provenance,
     })
     _write_json(output_dir / "robustness.json", {
         "validation": validation_slices,
@@ -163,6 +170,35 @@ def run_evaluation(
         output_dir,
     )
     return payload
+
+
+def verify_model_predictions(artifact_dir, metadata, predictions, features):
+    """Bind report claims to the actual binary and ID-aligned rounded predictions."""
+    binary = artifact_dir / 'catboost_model.cbm'
+    if not binary.exists():
+        return {'verified': False, 'reason': 'Model binary absent; supplied predictions only'}
+    original = _read_json(artifact_dir / 'model_metadata.json')
+    if not metadata or not original or metadata != original:
+        raise ValueError('Artifact and handover model metadata differ')
+    if metadata.get('selected_model') != 'catboost_tuned':
+        raise ValueError('Unsupported selected model')
+    if features is None or features.order_id.isna().any() or features.order_id.duplicated().any():
+        raise ValueError('Unique non-null feature IDs required for model verification')
+    if set(features.order_id) != set(predictions.order_id):
+        raise ValueError('Prediction and feature order IDs differ')
+    aligned = features.set_index('order_id').loc[predictions.order_id].reset_index()
+    if 'actual_delivery_time_min' not in aligned or not np.array_equal(
+            aligned.actual_delivery_time_min.to_numpy(), predictions.actual_min.to_numpy()):
+        raise ValueError('Prediction ground truth differs from prepared features')
+    model = load_catboost_model(artifact_dir)
+    if model is None:
+        raise ValueError('Model state is missing')
+    if not np.allclose(model.predict(aligned), predictions.model_min, atol=0.000501, rtol=0):
+        raise ValueError('Saved model predictions differ from handover')
+    files = ['catboost_model.cbm', 'catboost_state.json', 'model_metadata.json']
+    return {'verified': True, 'model_version': metadata['model_version'],
+            'rows': len(predictions), 'artifact_sha256': {
+                name: hashlib.sha256((artifact_dir / name).read_bytes()).hexdigest() for name in files}}
 
 
 def _explain(

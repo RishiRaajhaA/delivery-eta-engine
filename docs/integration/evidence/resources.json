@@ -1,0 +1,8 @@
+﻿{
+    "cpu_logical":  16,
+    "total_memory_bytes":  16849293312,
+    "free_memory_kib":  2057620,
+    "disk_free_bytes":  227435515904,
+    "expected_runtime":  "Several minutes; one existing selected depth-8 configuration, 1100 maximum trees, 60-round early stopping",
+    "training_started":  "2026-12-15T15:25:27.4964720+05:30"
+}

@@ -60,3 +60,7 @@ Tool: Cursor, with the Grok coding agent. The agent drafted `module_3_evaluation
 2. **Residual sign.** The residual is predicted minus actual, locked by `test_regression_metrics_and_residual_sign`. A negative residual is a quote that is shorter than the delivery. Flipping the subtraction would swap the operations advice (pad a short quote versus trim a long one) without changing MAE.
 
 3. **Sealed test stays sealed.** The entry point reads only `evaluation_handover/` validation and festival files. It does not load `data/processed/test_labels_sealed.parquet` and it does not pass `--run-sealed-test`. Scoring the sealed labels while writing the error analysis would break the split rule Member 1 already committed.
+
+## Final integration: OpenAI Codex, 2026-12-15
+
+No subagents were used. Actual mistakes corrected: Windows path separators made the first freeze checker reject valid SQL provenance (normalize paths); a fixed HTTP smoke port was Windows-reserved (choose an available port); native PowerShell stderr formatting made successful informational logs look like command failures (capture subprocess return codes). Existing tests were preserved. No sealed labels were opened and no original-model equivalence is claimed.

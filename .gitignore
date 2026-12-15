@@ -33,3 +33,13 @@ Thumbs.db
 .integration-venv/
 data/audit/
 data/handover/
+
+# Local integration execution
+data/integration/
+reports/integration/
+.env.integration
+
+# Small frozen inference package is part of the submission.
+!artifacts/catboost_model.cbm
+!artifacts/baseline.joblib
+!artifacts/linear_regression.joblib

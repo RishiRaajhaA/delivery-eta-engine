@@ -1,0 +1,46 @@
+{
+  "dataset": "unchanged seeded Member 1 generator",
+  "history_rows": 500000,
+  "split": {
+    "seed": 42,
+    "split_method": "chronological_70_15_15",
+    "total_rows": 500000,
+    "splits": {
+      "train": {
+        "rows": 350000,
+        "min_order_id": 1,
+        "max_order_id": 350000,
+        "min_order_timestamp": "2024-12-31T18:31:51+00:00",
+        "max_order_timestamp": "2025-09-13T13:28:24+00:00",
+        "order_ids_sha256": "fe5b86695c1a1444f65d8f4b14d56b19e872909ac744ad3c1c3eccdbfe4aa23a"
+      },
+      "val": {
+        "rows": 75000,
+        "min_order_id": 350001,
+        "max_order_id": 425000,
+        "min_order_timestamp": "2025-09-13T13:28:29+00:00",
+        "max_order_timestamp": "2025-11-07T04:24:42+00:00",
+        "order_ids_sha256": "d7e6f20e3d78b67e1fceb20384f2cdc2526c606982b2489ecef7c755264f562b"
+      },
+      "test_sealed": {
+        "rows": 75000,
+        "min_order_id": 425001,
+        "max_order_id": 500000,
+        "min_order_timestamp": "2025-11-07T04:26:00+00:00",
+        "max_order_timestamp": "2025-12-31T18:29:41+00:00",
+        "order_ids_sha256": "77f908fa882c1dbf39024e0ebd09ba6aff1ba4bc8fcc27a0619dafc740a82836"
+      }
+    }
+  },
+  "festival_rows": 25000,
+  "ingestion": {
+    "rows": 500000,
+    "status": "loaded"
+  },
+  "sealed_labels_evaluated": false,
+  "files": {
+    "training_features.parquet": "eb40b4802949391ad374859b2ecd5169547f8a123b60dd9b54460175b4bc990d",
+    "sealed_features.parquet": "2af4e31ae0b44c98ad6ab3b6057153d6d1f0cbd3b51a0017eb33b39968d10b8e",
+    "festival_features.parquet": "86a23d444c7036ae3a4a72ce693aa5a6343bc6ecbe7211758587a7f6b8e4dd80"
+  }
+}

@@ -73,7 +73,10 @@ def improvement_over_baseline(model_mae: float, baseline_mae: float) -> dict[str
 def _coerce_bool(series: pd.Series) -> pd.Series:
     if pd.api.types.is_bool_dtype(series):
         return series
-    return series.astype(str).str.strip().str.lower().isin(["1", "true", "t", "yes"])
+    normalized = series.astype(str).str.strip().str.lower()
+    if not normalized.isin(["1", "true", "t", "yes", "0", "false", "f", "no"]).all():
+        raise ValueError("Invalid festival boolean")
+    return normalized.isin(["1", "true", "t", "yes"])
 
 
 def load_predictions(path: Path) -> pd.DataFrame:
@@ -82,6 +85,8 @@ def load_predictions(path: Path) -> pd.DataFrame:
     missing = [column for column in REQUIRED_COLUMNS if column not in frame.columns]
     if missing:
         raise ValueError(f"{path} is missing columns: {missing}")
+    if frame["order_id"].isna().any():
+        raise ValueError(f"{path} contains null order_id values.")
     if frame["order_id"].duplicated().any():
         raise ValueError(f"{path} contains duplicate order_id values.")
 
@@ -90,6 +95,8 @@ def load_predictions(path: Path) -> pd.DataFrame:
         out[column] = pd.to_numeric(out[column], errors="coerce")
     if out[["actual_min", "baseline_min", "linear_min", "model_min"]].isna().any().any():
         raise ValueError(f"{path} contains non-numeric prediction or actual values.")
+    if out.empty or not np.isfinite(out[["actual_min", "baseline_min", "linear_min", "model_min"]].to_numpy()).all():
+        raise ValueError(f"{path} requires nonempty finite predictions and actual values.")
     out["is_festival"] = _coerce_bool(out["is_festival"])
     out["traffic_level"] = out["traffic_level"].astype(str)
     out["weather"] = out["weather"].astype(str)

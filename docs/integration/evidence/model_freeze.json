@@ -1,0 +1,20 @@
+{
+  "model_version": "v1.0.0-integration.1",
+  "artifact_sha256": {
+    "catboost_model.cbm": "916f80b095c00ee4dbea2ba102d60f69119b69f45f25e3349f7ac73fa0f20d4a",
+    "catboost_state.json": "2fc6f4a68114fd0e4b4b73ab34a9f7fd01a30052640c767c9df26341012dff56",
+    "baseline.joblib": "66fbf02e14b8e819663b592c60b75f609619a31fcefe7987cb460d157b019aa0",
+    "linear_regression.joblib": "5d0cde94c8346978ff8c962fdfd268ddc514d1f962686aebb285862c415440e8",
+    "model_metadata.json": "276cba213d2974c1c570e5457493b1a462ab0a7786902fbbce7dc53abdb05c09",
+    "feature_definitions.json": "6d6dcb5e24e1fa18e97445a3206593ce6592ab0f54d124868b390f0b25800bdd"
+  },
+  "split_manifest_sha256": "0b64ee4c79cf353f1a96f8e9ba4f7ae3d6c782e1dd6a1d12884452a74e31b640",
+  "training_features_sha256": "eb40b4802949391ad374859b2ecd5169547f8a123b60dd9b54460175b4bc990d",
+  "evaluation": {
+    "shap_sample": 1000,
+    "permutation_repeats": 3,
+    "seed": 42
+  },
+  "code_sha": "00cce65773dd9fd1ffda24c0f71d55fd27e492f5",
+  "sealed_labels_accessed": false
+}

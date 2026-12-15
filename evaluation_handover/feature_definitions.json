@@ -1,5 +1,5 @@
 {
-  "model_version": "v1.0.0",
+  "model_version": "v1.0.0-integration.1",
   "numeric_features": [
     "distance_km",
     "prep_time_min",
