@@ -2,7 +2,7 @@
 
 Food delivery duration prediction system for **ValueHealth AI · Track B (Food Delivery Time Prediction)**.
 
-> **Current Repository Scope:** This `README.md` documents **Member 1 (`RishiRaajhaA`) — Predictive Intelligence** (`contracts/`, `module_1_ml/`, `DATA.md`, and `evaluation_handover/`). Infrastructure/PostgreSQL/API (Member 2) and evaluation/explainability/ops reporting (Member 3) sections will be added as those modules are merged.
+> **Current Repository Scope:** Member 1 (`RishiRaajhaA`) — predictive intelligence (`contracts/`, `module_1_ml/`, `DATA.md`, `evaluation_handover/`). Member 3 (VIGNESVARAN) — evaluation, explainability, and the operations note (`module_3_evaluation/`, `docs/evaluation.md`, `docs/error_analysis.md`, `docs/recommendations.md`). Infrastructure, PostgreSQL, and the API (Member 2) are still to be merged.
 
 ---
 
@@ -103,3 +103,25 @@ eta_minutes = predict_delivery_time(
     model_type="catboost",  # also supports "baseline" and "linear"
 )
 ```
+
+---
+
+## 6. Member 3 — Evaluation (`VIGNESVARAN`)
+
+Independent check of the frozen `v1.0.0` CatBoost model. This module does not retrain and does not open sealed test labels.
+
+| Output | Path |
+|---|---|
+| Metrics, residual plots, SHAP, robustness | [module_3_evaluation/](module_3_evaluation/README.md) |
+| Evaluation report | [docs/evaluation.md](docs/evaluation.md) |
+| Error analysis | [docs/error_analysis.md](docs/error_analysis.md) |
+| Operations recommendations | [docs/recommendations.md](docs/recommendations.md) |
+
+Requires the handover CSVs and parquet files from `python -m module_1_ml.models.train` (those files are gitignored and recreated by that command). SHAP also needs `artifacts/catboost_model.cbm`.
+
+```powershell
+.\.venv\Scripts\python.exe -m module_3_evaluation.run_evaluation
+.\.venv\Scripts\python.exe -m pytest module_3_evaluation/tests -v
+```
+
+Primary metric is validation MAE in minutes, reported next to the median baseline. Residual is predicted minus actual. Festival-shift degradation is scored on `festival_predictions.csv`. TreeSHAP is CatBoost `ShapValues` on 1,000 validation rows; permutation MAE is the check that the model uses those columns. Associations are not presented as causes.
