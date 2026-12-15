@@ -170,6 +170,52 @@ No remote write or main merge has occurred. Reproduction takes one documented co
 Branches captured at fetch:
 
 '''+'\n'.join(f'- `{name}`: `{sha}`' for name,sha in branches.items())+'\n\nLocal commit log: `git log --oneline integration/final`. Evidence source commit is recorded in model_freeze.json and clean_checkout.json; later documentation-only commits may follow. Integration does not impersonate member contributions.')
+    if (EVIDENCE / 'sealed_evaluation.json').exists():
+        close_authorized_evaluation(counts, clean, gates)
+
+
+def close_authorized_evaluation(counts, clean, gates):
+    result = read('sealed_evaluation.json')
+    summary = (f"75000 sealed orders; baseline MAE {result['baseline_mae_min']:.6f} min; "
+               f"CatBoost MAE {result['catboost_mae_min']:.6f} min; "
+               f"improvement {result['improvement_over_baseline_pct']:.4f}%. "
+               'One user-authorized post-freeze evaluation; labels remain local and ignored; no tuning or model changes.')
+    p = ROOT / 'REQUIREMENTS_TRACEABILITY.md'
+    text = p.read_text(encoding='utf-8').replace('No sealed labels were opened.', 'A single authorized sealed evaluation has completed; no labels were published.')
+    rows = text.splitlines()
+    for index, row in enumerate(rows):
+        if row.startswith('| B p4 scoring 35% |'):
+            rows[index] = '| B p4 scoring 35% | Own sealed MAE beside naive baseline | scripts/final_sealed_evaluation.py; predictions.csv | '+summary+' | PASS | None | Preserve frozen artifacts/predictions; no further tuning |'
+        elif row.startswith('| B p5 submission 1 |'):
+            rows[index] = '| B p5 submission 1 | Official starter origin, registration, repository-link submission, public/shared access | GitHub repository metadata and user confirmations | Intended repository is public; template origin and registration/submission remain unconfirmed | BLOCKED | Administrative evidence unavailable | Provide starter URL/origin and registration/submission confirmation |'
+    p.write_text('\n'.join(rows).replace('unscored held-out', 'authorized scored held-out')+'\n', encoding='utf-8')
+    p = ROOT / 'COMPATIBILITY_MATRIX.md'
+    p.write_text(p.read_text(encoding='utf-8').replace('| Final sealed metrics | BLOCKED | Predictions exist; label access remains explicitly prohibited |', '| Final sealed metrics | PASS | '+summary+' |'), encoding='utf-8')
+    p = ROOT / 'END_TO_END_VERIFICATION.md'
+    p.write_text(p.read_text(encoding='utf-8').replace('| Sealed-label scoring | BLOCKED | No explicit label access authorization; labels unopened |', '| Sealed-label scoring | PASS | '+summary+' |')+'\nClosure commands: `python -m scripts.final_sealed_evaluation --freeze` (receipt committed as75fd4a3), then `python -m scripts.final_sealed_evaluation --evaluate` exactly once. The scorer refuses repeated label access. [Pre-access freeze](evidence/sealed_evaluation_freeze.json), [aggregate result](evidence/sealed_evaluation.json).\n', encoding='utf-8')
+    p = ROOT / 'INTEGRATION_CHANGELOG.md'
+    p.write_text(p.read_text(encoding='utf-8')+'\n## Authorized final closure\n\nAdded only a guarded one-shot evaluator, four fixture-based alignment regressions and submission evidence/docs. Accepted model, preprocessing, feature definitions and predictions remain unchanged. Committed pre-access freeze75fd4a3 before the single label deserialization. '+summary+'\n', encoding='utf-8')
+    p = ROOT / 'TEST_RESULTS.md'
+    p.write_text(p.read_text(encoding='utf-8')+'\nClosure reruns every121 accepted test plus four new scoring/alignment fixture tests. The earlier clean-checkout receipt covers121 accepted tests; the closure suite covers125. No actual sealed-label reads occur in tests. No additional clean-environment model recreation was needed.\n', encoding='utf-8')
+    statuses = ['BLOCKED'] + ['PASS'] * 15
+    status_table = '\n'.join(f'| {gate} | {status} |' for gate, status in zip(gates, statuses))
+    write('FINAL_READINESS_REPORT.md', '# Final readiness: CONDITIONALLY READY\n\nTechnical readiness for the confirmed requirements: PASS. Official submission compliance remains conditional on the actual template, separate kickoff data-layer change and administrative/deadline confirmations. No unconditional readiness is claimed.\n\n| Gate | Status |\n|---|---|\n'+status_table+'\n\n'+summary+f'''
+
+Model version: `{result['model_version']}`. CatBoost SHA256: `{result['artifact_sha256']['catboost_model.cbm']}`. Predictions SHA256: `{result['prediction_sha256']}`. These equal the accepted7ec70eb package and remain unchanged after scoring and regression tests.
+
+Final regression suite: {counts['tests']} tests; {counts['failures']} failures, {counts['errors']} errors, {counts['skipped']} skips; one dependency deprecation warning. Prior fresh checkout/environment/database workflow: {clean['status']},121 tests. All module histories remain preserved. Sealed labels are never committed or published.
+
+Remaining confirmations/actions:
+
+1. **Official prediction template and filename — BLOCKED.** Existing `predictions.csv` columns are `order_id,predicted_delivery_time_min`, in that order. Exactly75000 manifest-aligned unique IDs, finite positive minutes and no ground truth; existing bytes preserved. No authoritative starter template is present in repository history or supplied files. Provide the official template/link or organizer confirmation of exact filename, column order and identifier expectations.
+2. **Separate kickoff data-layer change — BLOCKED.** Festival shift is implemented; the distinct announced schema/query change remains unknown. Provide its exact text, including any revised requirement. Existing migrations demonstrate adaptability but are not evidence of satisfying an unknown instruction. No speculative schema changes were made.
+3. **Starter origin and registration/submission — BLOCKED.** Intended repository: https://github.com/RishiRaajhaA/delivery-eta-engine. Public GitHub metadata verified; no parent/template origin established. Provide official starter URL and origin confirmation, plus team registration and official repository-link submission evidence. Member histories prove code authorship, not event participation.
+4. **Reviewer access — PASS for public visibility.** GitHub metadata says public; unauthenticated reads succeed. Permissions were not changed. Named reviewer acknowledgement is administrative if required separately.
+5. **Freeze deadline — BLOCKED.** Documents specify18:00 on hackathon day. User expects IST (UTC+05:30); exact applicable date and any revised deadline are unconfirmed. Confirm date/time/timezone with organizers before publication.
+6. **Publication/main integration — awaiting explicit approval.** No push, merge into main, history rewrite or branch deletion occurred. [Exact proposed commands](RELEASE_COMMANDS.md) are provided for approval and later execution only.
+
+All mandatory Level1/2/3 implementation deliverables and listed production documentation are present. [Full requirements matrix](REQUIREMENTS_TRACEABILITY.md), [file/audit receipt](evidence/submission_closure.json), [sealed freeze](evidence/sealed_evaluation_freeze.json), [score](evidence/sealed_evaluation.json), [tests](TEST_RESULTS.md). Optional deployment, app Dockerfile/CI, physical partitioning and NoSQL caching remain optional and unclaimed.
+''')
 
 
 if __name__ == '__main__':

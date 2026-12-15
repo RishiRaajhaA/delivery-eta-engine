@@ -1,6 +1,6 @@
-# Final readiness: NOT READY
+# Final readiness: CONDITIONALLY READY
 
-The integrated system works locally. Mandatory sealed-test metrics and several release/event confirmations remain blocked; unconditional readiness would be inaccurate.
+Technical readiness for the confirmed requirements: PASS. Official submission compliance remains conditional on the actual template, separate kickoff data-layer change and administrative/deadline confirmations. No unconditional readiness is claimed.
 
 | Gate | Status |
 |---|---|
@@ -15,28 +15,25 @@ The integrated system works locally. Mandatory sealed-test metrics and several r
 | Data integrity and leakage prevention | PASS |
 | Model provenance | PASS |
 | API prediction parity | PASS |
-| Actual model evaluation | BLOCKED |
+| Actual model evaluation | PASS |
 | Required explainability and robustness | PASS |
 | End-to-end execution | PASS |
 | Clean-environment reproducibility | PASS |
 | Submission documentation | PASS |
 
-Verified model: v1.0.0-integration.1. Validation MAE 3.0025 versus baseline 14.3375 (79.06% improvement), festival MAE 4.6529 (54.97% degradation). 75000 validation +25000 festival rows; 75000 sealed predictions generated. No sealed labels opened; final test MAE unavailable. Original model equivalence is not claimed.
+75000 sealed orders; baseline MAE 13.557297 min; CatBoost MAE 3.004894 min; improvement 77.8356%. One user-authorized post-freeze evaluation; labels remain local and ignored; no tuning or model changes.
 
-Remaining steps, in order:
+Model version: `v1.0.0-integration.1`. CatBoost SHA256: `916f80b095c00ee4dbea2ba102d60f69119b69f45f25e3349f7ac73fa0f20d4a`. Predictions SHA256: `e2537c0645b874afb360376310ab512eef395e6a7c23a234abfa3472ffe28d2a`. These equal the accepted7ec70eb package and remain unchanged after scoring and regression tests.
 
-1. User explicitly authorizes legitimate one-time sealed-label scoring against the frozen binary and frozen predictions; calculate baseline/model MAE and improvement by exact IDs without tuning, and add that report. Current user instruction prohibits this access.
-2. Confirm starter submission template matches order_id,predicted_delivery_time_min and confirm the actual kickoff data-layer instruction. Apply a targeted migration if it differs from existing adaptations.
-3. Members confirm team registration/form/starter origin/reviewer access, event date and own-account participation. Git proves authorship/ancestry, not external conduct.
-4. Review integration/final and evidence, then explicitly authorize GitHub publication and integration into main before the applicable 18:00 freeze. Current user restriction forbids both remote publication and merging into main.
+Final regression suite: 125 tests; 0 failures, 0 errors, 0 skips; one dependency deprecation warning. Prior fresh checkout/environment/database workflow: PASS,121 tests. All module histories remain preserved. Sealed labels are never committed or published.
 
-No remote write or main merge has occurred. Reproduction takes one documented command using small committed frozen artifacts and ignored generated data. Optional deployment, app Dockerfile/CI, physical partitioning and NoSQL feature serving are not mandatory and are not claimed.
+Remaining confirmations/actions:
 
-Branches captured at fetch:
+1. **Official prediction template and filename — BLOCKED.** Existing `predictions.csv` columns are `order_id,predicted_delivery_time_min`, in that order. Exactly75000 manifest-aligned unique IDs, finite positive minutes and no ground truth; existing bytes preserved. No authoritative starter template is present in repository history or supplied files. Provide the official template/link or organizer confirmation of exact filename, column order and identifier expectations.
+2. **Separate kickoff data-layer change — BLOCKED.** Festival shift is implemented; the distinct announced schema/query change remains unknown. Provide its exact text, including any revised requirement. Existing migrations demonstrate adaptability but are not evidence of satisfying an unknown instruction. No speculative schema changes were made.
+3. **Starter origin and registration/submission — BLOCKED.** Intended repository: https://github.com/RishiRaajhaA/delivery-eta-engine. Public GitHub metadata verified; no parent/template origin established. Provide official starter URL and origin confirmation, plus team registration and official repository-link submission evidence. Member histories prove code authorship, not event participation.
+4. **Reviewer access — PASS for public visibility.** GitHub metadata says public; unauthenticated reads succeed. Permissions were not changed. Named reviewer acknowledgement is administrative if required separately.
+5. **Freeze deadline — BLOCKED.** Documents specify18:00 on hackathon day. User expects IST (UTC+05:30); exact applicable date and any revised deadline are unconfirmed. Confirm date/time/timezone with organizers before publication.
+6. **Publication/main integration — awaiting explicit approval.** No push, merge into main, history rewrite or branch deletion occurred. [Exact proposed commands](RELEASE_COMMANDS.md) are provided for approval and later execution only.
 
-- `main`: `18ddbf105fd1233f6aeb3828f49cb0b10895ac9e`
-- `feature/ml-pipeline`: `b52ec95908073331b9faacccd0fc46c5aa7453fa`
-- `integration/module2-readiness`: `9cba00bd3688300b4897ae3d622df6e078b4e722`
-- `feature/evaluation`: `69b16037127f11bd89c22adec59c92c38bf4911b`
-
-Local commit log: `git log --oneline integration/final`. Evidence source commit is recorded in model_freeze.json and clean_checkout.json; later documentation-only commits may follow. Integration does not impersonate member contributions.
+All mandatory Level1/2/3 implementation deliverables and listed production documentation are present. [Full requirements matrix](REQUIREMENTS_TRACEABILITY.md), [file/audit receipt](evidence/submission_closure.json), [sealed freeze](evidence/sealed_evaluation_freeze.json), [score](evidence/sealed_evaluation.json), [tests](TEST_RESULTS.md). Optional deployment, app Dockerfile/CI, physical partitioning and NoSQL caching remain optional and unclaimed.

@@ -9,6 +9,6 @@
 | M1/M3 baseline/model evaluation, SHAP, robustness | PASS | 75000 validation +25000 festival; 1000-row TreeSHAP/permutation |
 | M2/M3 ground truth and features | PASS | Unique exact ID sets and matching targets; SQL festival inputs never include outcomes |
 | Unified dependencies | PASS | requirements.txt installed; pip check; clean checkout receipt |
-| Final sealed metrics | BLOCKED | Predictions exist; label access remains explicitly prohibited |
+| Final sealed metrics | PASS | 75000 sealed orders; baseline MAE 13.557297 min; CatBoost MAE 3.004894 min; improvement 77.8356%. One user-authorized post-freeze evaluation; labels remain local and ignored; no tuning or model changes. |
 
 Original Member 1 binary was absent. The recreated model uses the previously selected depth8/0.06/L2=5/1100-max configuration, same MAE loss and 60-round early stopping, seed42, and authoritative SQL features. No new search or original-result equivalence is claimed. Festival rider history excludes festival outcomes, matching serving behavior; known earlier prep inputs remain eligible.

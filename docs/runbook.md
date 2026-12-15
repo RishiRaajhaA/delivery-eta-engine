@@ -16,4 +16,6 @@ Troubleshoot: connection refused → Docker/port; authentication failure → ori
 
 Stop the new setup database with `docker compose -p valuehealth-final stop`; restart with `docker compose -p valuehealth-final up -d postgres`. Volumes are preserved. Back up via pg_dump and test restore into a separate database before operational changes. Do not remove volumes without explicitly deciding to discard data.
 
-Sealed-label access, remote publication and merging into main remain prohibited. See [release gates](integration/FINAL_READINESS_REPORT.md).
+One authorized sealed evaluation has completed; repeat label access, model changes based on results, remote publication and merging into main remain prohibited. See [release gates](integration/FINAL_READINESS_REPORT.md).
+
+Final closure evidence: `docs/integration/evidence/sealed_evaluation_freeze.json` was committed before label deserialization; `sealed_evaluation.json` stores only aggregate scores. Read these receipts rather than re-running scoring. All125 regression tests use fixtures, never actual sealed labels. Exact publication commands are proposed in `docs/integration/RELEASE_COMMANDS.md`; none were executed.

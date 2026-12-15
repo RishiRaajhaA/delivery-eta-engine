@@ -64,3 +64,7 @@ Tool: Cursor, with the Grok coding agent. The agent drafted `module_3_evaluation
 ## Final integration: OpenAI Codex, 2026-12-15
 
 No subagents were used. Actual mistakes corrected: Windows path separators made the first freeze checker reject valid SQL provenance (normalize paths); a fixed HTTP smoke port was Windows-reserved (choose an available port); native PowerShell stderr formatting made successful informational logs look like command failures (capture subprocess return codes). Existing tests were preserved. No sealed labels were opened and no original-model equivalence is claimed.
+
+## Final evaluation closure
+
+The earlier statements that labels were unopened describe the pre-evaluation stage. After explicit user authorization and a committed pre-access freeze, exactly one held-out evaluation ran. No labels were committed, and no tuning or model/prediction changes followed it. The one-shot evaluator and four fixture-only alignment tests are the only new analytical code; no independent module development resumed.

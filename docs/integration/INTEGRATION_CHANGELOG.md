@@ -15,3 +15,7 @@ Work stays on integration/final. No push, branch deletion, history rewrite or ma
 11. Preserved exact JSON/CSV/model bytes across Git checkouts so Windows line-ending conversion cannot invalidate frozen checksums. The added checksum regression and separate fresh-clone workflow both pass; original dependency manifests are retained as historical snapshots with active entrypoints routed to root pins.
 
 Execution issues corrected: Windows stdout encoding during source PDF extraction; log redirection made successful native stderr appear as PowerShell errors (subprocess return-code capture used for final checks); Windows denied a fixed HTTP port (now choose an available local port); freeze path comparison now normalizes Windows separators. Initial optional resource probe lacked psutil; native Windows resource inventory succeeded without adding dependencies.
+
+## Authorized final closure
+
+Added only a guarded one-shot evaluator, four fixture-based alignment regressions and submission evidence/docs. Accepted model, preprocessing, feature definitions and predictions remain unchanged. Committed pre-access freeze75fd4a3 before the single label deserialization. 75000 sealed orders; baseline MAE 13.557297 min; CatBoost MAE 3.004894 min; improvement 77.8356%. One user-authorized post-freeze evaluation; labels remain local and ignored; no tuning or model changes.

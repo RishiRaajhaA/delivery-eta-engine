@@ -2,7 +2,7 @@
 
 Predict food delivery duration in minutes from order inputs and earlier history. PostgreSQL supplies matching historical features to CatBoost and FastAPI; independent evaluation measures accuracy, explains drivers and tests festival degradation.
 
-**Local integration works. Submission verdict: NOT READY pending authorized sealed scoring and release/event checks.** See [readiness](docs/integration/FINAL_READINESS_REPORT.md), [official traceability](docs/integration/REQUIREMENTS_TRACEABILITY.md), [compatibility](docs/integration/COMPATIBILITY_MATRIX.md) and [tests](docs/integration/TEST_RESULTS.md). No deployment is claimed. Changes stay local on `integration/final`; GitHub and main are unchanged.
+**Technical verification is complete. Submission verdict: CONDITIONALLY READY pending official format, kickoff and administrative/deadline confirmations.** See [readiness](docs/integration/FINAL_READINESS_REPORT.md), [official traceability](docs/integration/REQUIREMENTS_TRACEABILITY.md), [compatibility](docs/integration/COMPATIBILITY_MATRIX.md) and [tests](docs/integration/TEST_RESULTS.md). No deployment is claimed. Changes stay local on `integration/final`; GitHub and main are unchanged.
 
 ## Verified results
 
@@ -12,9 +12,9 @@ Recreated model `v1.0.0-integration.1`: seed42, original selected depth8, learni
 |---|---:|---:|---:|---:|
 | Validation | 75000 | 14.3375 | 7.0576 | 3.0025 |
 | Festival shift | 25000 | 25.2698 | 8.2466 | 4.6529 |
-| Sealed later test | 75000 | Not scored | Not scored | Not scored |
+| Sealed later test | 75000 | 13.5573 | Not evaluated | 3.0049 |
 
-MAE is in minutes. Validation baseline improvement:79.06%; festival degradation:54.97%. Sealed labels remain unopened by explicit instruction. `predictions.csv` contains one positive finite prediction per sealed order, matched to the committed ID hash. Its columns follow Member1's exporter; actual starter-template confirmation remains outstanding.
+MAE is in minutes. Validation baseline improvement:79.06%; festival degradation:54.97%. One user-authorized final sealed evaluation completed after committing the freeze receipt: baseline improvement77.84%. Labels remain local/ignored; no fitting, tuning or prediction changes followed scoring. `predictions.csv` contains one positive finite prediction per sealed order, matched to the committed ID hash. Its columns follow Member1's exporter; actual starter-template confirmation remains outstanding.
 
 [Evaluation](docs/evaluation.md), [error analysis](docs/error_analysis.md), [operations recommendations](docs/recommendations.md), [checksums](artifacts/freeze.json), [real HTTP parity](docs/integration/evidence/end_to_end.json).
 
@@ -89,7 +89,7 @@ Explicit recreation changes frozen artifacts; normal setup/serving/evaluation do
 .\.venv\Scripts\python.exe -m scripts.predict_sealed
 ```
 
-The old `--run-sealed-test` training flag refuses execution. Do not access sealed labels, tune on held-out/festival outcomes or claim final test metrics without authorization.
+The old `--run-sealed-test` training flag refuses execution. Final scoring was performed exactly once using `python -m scripts.final_sealed_evaluation --evaluate` after a committed `--freeze` receipt. The evaluator refuses repeated access. Read the [aggregate sealed score](docs/integration/evidence/sealed_evaluation.json) and [pre-access freeze](docs/integration/evidence/sealed_evaluation_freeze.json); do not rerun evaluation, retrain, tune or modify frozen predictions based on test results.
 
 ## Contributions
 
